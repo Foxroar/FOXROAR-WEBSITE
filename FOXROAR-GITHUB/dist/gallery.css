@@ -1,0 +1,116 @@
+/* A black-and-gold gallery, with violet borrowed from the original drawing. */
+.site-header .brand img {
+  width: clamp(132px, 15vw, 216px);
+  max-height: 75px;
+  object-fit: contain;
+}
+
+.site-footer .brand img {
+  width: 180px;
+  max-height: 80px;
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+  gap: clamp(32px, 5.5vw, 88px);
+  justify-items: stretch;
+  padding-block: clamp(120px, 15vh, 170px) clamp(64px, 9vh, 100px);
+  text-align: left;
+  isolation: isolate;
+}
+
+.hero::before {
+  inset: 8% -4% 0 auto;
+  width: min(800px, 65vw);
+  background: radial-gradient(ellipse, #6d43853d, #39213b22 43%, transparent 70%);
+}
+
+.hero .hero-copy {
+  grid-row: auto;
+  display: block;
+}
+
+.hero .hero-copy .eyebrow,
+.hero .hero-copy .hero-actions {
+  justify-content: flex-start;
+}
+
+.hero #hero-title {
+  font-size: clamp(3.1rem, 5.85vw, 7.1rem);
+  line-height: .99;
+  margin-block: 20px 24px;
+}
+
+.hero .hero-copy .hero-lede {
+  margin-inline: 0;
+  max-width: 35rem;
+}
+
+.hero-study {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(12px, 1.6vw, 24px);
+  overflow: hidden;
+  border: 1px solid #a4814c8c;
+  background: linear-gradient(150deg, #252025, #101012 56%, #211a24);
+  box-shadow: 0 25px 72px #0009, 0 0 48px #855aa51c;
+}
+
+.hero-study-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.2;
+  overflow: hidden;
+  border: 1px solid #bc985b40;
+  background: radial-gradient(ellipse, #2b222e, #100e12 76%);
+}
+
+.hero-study img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.hero-study figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 2px 0;
+  color: #dfc694;
+}
+
+.hero-study figcaption small {
+  color: #c6b9c9;
+  font-size: .9rem;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-study-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 34%, #ffe3aa24 50%, transparent 65%);
+    transform: translateX(-100%);
+    transition: transform 850ms ease;
+  }
+
+  .hero-study:hover .hero-study-image::after { transform: translateX(100%); }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-block: 104px 52px;
+  }
+
+  .hero #hero-title { font-size: clamp(2.85rem, 10vw, 4.5rem); }
+  .hero-study { width: min(100%, 560px); }
+}

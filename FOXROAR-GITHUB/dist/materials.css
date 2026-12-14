@@ -1,0 +1,111 @@
+/* Shared gallery lighting. Material finishes live on mounts, panels, and frames. */
+:root {
+  --material-dark: #10131a;
+  --material-edge: #b9a78855;
+  --material-light: #e6dac520;
+}
+
+.studio-opening,
+.collection,
+.orgonite,
+.motion,
+.sound,
+.contact {
+  background: radial-gradient(ellipse at 50% 0%, #171e2b, #0a0c12 70%);
+  border-block-start: 1px solid #c6b49826;
+}
+
+/* Studio: a matte drafting board under a quiet grid of mounted work. */
+.studio-opening .studio-gallery {
+  padding: clamp(9px, 1.55vw, 22px);
+  border: 1px solid var(--material-edge);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 15px, #d4c4a918 15px 16px),
+    repeating-linear-gradient(90deg, transparent 0 15px, #d4c4a90b 15px 16px),
+    var(--material-dark);
+  box-shadow: inset 0 0 22px #0008, 0 15px 36px #0006;
+}
+.studio-opening .studio-visual-grid { gap: clamp(6px, 1vw, 13px); }
+.studio-opening .studio-stage figcaption {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 9px 4px;
+  border-top: 1px solid #d1c3ad36;
+  background: #11141be8;
+}
+
+/* Collection: honed stone mounts and cut corners catch a little sidelight. */
+.collection .collection-card {
+  background:
+    repeating-linear-gradient(145deg, #c5c2b609 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #1d2027, #101218 56%);
+  border-color: var(--material-edge);
+  box-shadow: inset 1px 1px #faf1dc15, inset -1px -1px #0009, 0 16px 28px #0005;
+}
+.collection .card-image {
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  background: #0d1016;
+}
+.collection .collection-card:hover { border-color: #cfbd9880; }
+
+/* Orgonite: translucent strata and a polished edge on the display panels. */
+.orgonite .form-card {
+  border-color: var(--material-edge);
+  background: linear-gradient(155deg, #202630, #11141a 70%);
+}
+.orgonite .form-content {
+  background:
+    linear-gradient(110deg, transparent 25%, #f7e6c112 49%, transparent 65%) 0 0 / 220% 100%,
+    repeating-linear-gradient(174deg, #12151c 0 22px, #1b2029 23px 25px, #151923 27px 54px);
+  box-shadow: inset 0 1px #f5dfb849, inset 0 4px #f5dfb814;
+}
+
+/* Motion: smoked glass, a recessed image, and fine film perforations. */
+.motion .motion-feature {
+  border-color: var(--material-edge);
+  background: linear-gradient(150deg, #1d2029, #0c0e14 65%);
+  box-shadow: inset 0 1px var(--material-light), 0 18px 48px #0009;
+}
+.motion .motion-film { background: #080a0f; border-bottom-color: var(--material-edge); }
+.motion .motion-film::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #0d1016 0 17px, #b0a79252 17px 25px, #0d1016 25px 33px);
+  border-block: 3px solid #0d1016;
+}
+.motion .motion-feature-copy { background: linear-gradient(180deg, #191d27, #0d1017); }
+
+/* Audio: concentric record grooves and a machined edge to the preview control. */
+.sound .sound-chamber {
+  background:
+    radial-gradient(ellipse at 50% 10%, #31426222, transparent 70%),
+    repeating-radial-gradient(circle at 50% 18%, #ccd8e511 0 1px, transparent 1px 8px),
+    #0e131d;
+  border-color: var(--material-edge);
+}
+.sound .sound-player {
+  background: linear-gradient(172deg, #252c39, #10141d 57%);
+  border-color: #c5c4bc63;
+  box-shadow: inset 0 1px #e8e4d82e, 0 7px 20px #0007;
+}
+.sound .sound-chamber-footer { background: #0d111a; }
+
+/* First Signal: the weave and pressed edge of dark stationery. */
+.contact .contact-inner {
+  padding: clamp(24px, 5.5vw, 62px);
+  border: 1px solid var(--material-edge);
+  background:
+    repeating-linear-gradient(45deg, #d6c9b30d 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, #d6c9b30a 0 1px, transparent 1px 4px),
+    linear-gradient(155deg, #1a1d26, #10131a);
+  box-shadow: inset 0 0 0 6px #10131a, inset 0 0 0 7px #b9a78842, 0 20px 54px #0008;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .orgonite .form-content { transition: background-position 900ms ease; }
+  .orgonite .form-with-media:hover .form-content { background-position: 100% 0, 0 0; }
+}

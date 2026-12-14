@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 132" role="img" aria-labelledby="title desc">
+  <title id="title">FOXROAR</title>
+  <desc id="desc">FOXROAR wordmark in silver and mineral gold with an abstract fox tail and resonant lion arc.</desc>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".5" stop-color="#b9bab8"/><stop offset="1" stop-color="#747570"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dca7"/><stop offset=".52" stop-color="#bd995d"/><stop offset="1" stop-color="#74562d"/></linearGradient>
+  </defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 102c45 21 117 24 184 3 28-9 48-23 60-41-3 25-19 44-48 56-55 22-139 15-196-18Z" fill="url(#silver)" opacity=".96"/>
+    <path d="M222 18l17-14 5 25m-5-25 19 15" stroke="url(#silver)" stroke-width="5"/>
+    <path d="M452 17c32-17 76-13 103 11" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M464 8c34-12 74-4 96 20" stroke="url(#gold)" stroke-width="2" opacity=".62"/>
+    <circle cx="485" cy="65" r="35" stroke="url(#gold)" stroke-width="2" opacity=".35"/>
+  </g>
+  <text x="18" y="88" fill="url(#silver)" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" letter-spacing="1" textLength="274" lengthAdjust="spacingAndGlyphs">FOX</text>
+  <text x="286" y="88" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" letter-spacing="1" textLength="450" lengthAdjust="spacingAndGlyphs">ROAR</text>
+  <path d="M292 103h444" stroke="url(#gold)" stroke-width="1" opacity=".55"/>
+  <circle cx="286" cy="103" r="3" fill="#d7d5cf"/>
+</svg>

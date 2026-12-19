@@ -65,44 +65,6 @@ function renderListings() {
 
 renderListings();
 
-const previewButton = document.querySelector('[data-preview-toggle]');
-const mappingVideo = document.querySelector('[data-mapping-video]');
-let previewPlaying = false;
-let previewTimeout;
-
-function sendVideoCommand(func, args = []) {
-  mappingVideo?.contentWindow?.postMessage(JSON.stringify({event: 'command', func, args}), '*');
-}
-
-function setPreviewState(playing) {
-  previewPlaying = playing;
-  previewButton?.setAttribute('aria-pressed', String(playing));
-  previewButton?.classList.toggle('is-previewing', playing);
-  document.body.classList.toggle('is-sounding', playing);
-  const label = previewButton?.querySelector('[data-preview-label]');
-  const icon = previewButton?.querySelector('.play-icon');
-  if (label) label.textContent = playing ? 'Pause 30-second excerpt' : 'Preview “Mapping Light Realms”';
-  if (icon) icon.textContent = playing ? '■' : '▶';
-}
-
-function stopPreview() {
-  window.clearTimeout(previewTimeout);
-  sendVideoCommand('pauseVideo');
-  setPreviewState(false);
-}
-
-previewButton?.addEventListener('click', () => {
-  if (previewPlaying) {
-    stopPreview();
-    return;
-  }
-
-  sendVideoCommand('seekTo', [0, true]);
-  sendVideoCommand('playVideo');
-  setPreviewState(true);
-  previewTimeout = window.setTimeout(stopPreview, 30000);
-});
-
 const floatingPortals = document.querySelectorAll('.worlds-float');
 const particleMap = [
   [-264,-168,0],[-208,-238,70],[-146,-118,130],[-318,-72,190],[-94,-286,250],
@@ -133,11 +95,4 @@ floatingPortals.forEach((portal) => {
     requestAnimationFrame(() => portal.classList.add('is-coalescing'));
     window.setTimeout(() => portal.classList.add('is-formed'), 3000);
   }
-});
-
-document.querySelector('[data-signup-form]').addEventListener('submit', event => {
-  event.preventDefault();
-  const input = event.currentTarget.querySelector('input');
-  document.querySelector('[data-form-message]').textContent = 'The studio list will open with The First Signal.';
-  input.value = '';
 });

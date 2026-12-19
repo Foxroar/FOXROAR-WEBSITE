@@ -19,7 +19,7 @@ html, body { overflow-x: clip; }
 }
 
 .centered-header .brand { height: 50px; overflow: hidden; }
-.centered-header .brand img { width: clamp(205px, 23vw, 290px); max-height: none; }
+.centered-header .brand img { width: clamp(185px, 21vw, 230px); max-height: none; }
 .centered-header nav {
   grid-column: 1 / -1;
   display: flex;
@@ -35,7 +35,7 @@ html, body { overflow-x: clip; }
   justify-items: center;
   text-align: center;
   gap: clamp(36px, 5vw, 62px);
-  padding-block: clamp(48px, 7vw, 100px) clamp(56px, 7vw, 100px);
+  padding-block: clamp(24px, 3.5vw, 52px) clamp(56px, 7vw, 100px);
 }
 
 .hero::before {
@@ -44,6 +44,25 @@ html, body { overflow-x: clip; }
   width: min(86vw, 1150px);
   height: 560px;
   background: radial-gradient(ellipse, #274f7e57, #101d3329 52%, transparent 74%);
+}
+
+.hero-studio-logo {
+  display: block;
+  width: min(82%, 340px);
+  height: auto;
+  margin-block-end: -12px;
+  filter: drop-shadow(0 10px 28px rgba(36, 139, 209, .2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-studio-logo {
+    animation: studio-logo-drift 12s ease-in-out infinite;
+  }
+}
+
+@keyframes studio-logo-drift {
+  0%, 100% { transform: translateY(3px); }
+  50% { transform: translateY(-3px); }
 }
 
 .hero .hero-copy { width: 100%; max-width: 1120px; }

@@ -1,0 +1,27 @@
+name: Review checks and runnable ZIP
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact revision and gallery paths
+        env:
+          REVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVIEW_SHA"
+          node --check FOXROAR-GITHUB/dist/script.js
+          node --check FOXROAR-GITHUB/dist/listings.js
+          python3 tests/review_gallery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FOXROAR-Website-Runnable-${{ github.event.pull_request.head.sha }}
+          path: FOXROAR-GITHUB/dist/
+          if-no-files-found: error

@@ -46,11 +46,44 @@ html, body { overflow-x: clip; }
   background: radial-gradient(ellipse, #274f7e57, #101d3329 52%, transparent 74%);
 }
 
+.hero-identity-mosaic {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 425px);
+  margin-block-end: -12px;
+}
+
+.hero-identity-mosaic::before,
+.hero-identity-mosaic::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -14% -26%;
+}
+
+.hero-identity-mosaic::before {
+  --tile: clamp(20px, 3.8vw, 32px);
+  background:
+    repeating-conic-gradient(from 15deg,
+      #8bcedb36 0deg 1deg, #163b5052 1deg 30deg,
+      #d4ae7130 30deg 31deg, #263b695c 31deg 60deg)
+    center / var(--tile) var(--tile);
+  mask-image: radial-gradient(ellipse, #000 12%, #000b 45%, transparent 73%);
+}
+
+.hero-identity-mosaic::after {
+  background:
+    repeating-conic-gradient(from 6deg at 50% 48%,
+      transparent 0deg 8deg, #9beaff50 9deg, #e5bd7740 9.5deg, transparent 11deg 15deg),
+    radial-gradient(ellipse at 50% 48%, #75cfe147, #3b729631 38%, transparent 69%);
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 7%, #000b 48%, transparent 72%);
+}
+
 .hero-studio-logo {
   display: block;
-  width: min(82%, 340px);
+  width: 100%;
   height: auto;
-  margin-block-end: -12px;
   filter: drop-shadow(0 10px 28px rgba(36, 139, 209, .2));
 }
 
@@ -150,4 +183,38 @@ html, body { overflow-x: clip; }
   .hero-study-primary { grid-column: 1 / -1; }
   .hero-study-mineral, .hero-study-object { grid-column: auto; grid-row: 2; }
   .studio-gallery .studio-visual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The visual spheres are half-size, with a 44px touch target at every width. */
+.worlds-float {
+  --portal-halo-inset: -4px;
+  --portal-shell-inset: 7px;
+  --portal-orbit-inset: -7.5px;
+  --portal-core: 31px;
+  --portal-trail: 95px;
+  width: 44px;
+}
+
+.worlds-float::before { inset: var(--portal-halo-inset); }
+.worlds-float::after { inset: var(--portal-shell-inset); }
+.worlds-float-orbit { inset: var(--portal-orbit-inset); }
+.worlds-float-core { width: var(--portal-core); height: var(--portal-core); }
+.worlds-float-core::before { inset: 4px; }
+.worlds-float-trail { width: var(--portal-trail); height: var(--portal-trail); }
+.guidance-float-core svg { width: 100%; height: 100%; }
+
+.worlds-float.is-formed:focus-visible {
+  outline: 2px solid #e8ca7d;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .worlds-float {
+    --portal-halo-inset: 1px;
+    --portal-shell-inset: 12px;
+    --portal-orbit-inset: .5px;
+    --portal-core: 23px;
+    --portal-trail: 80px;
+  }
+  .worlds-float-label { bottom: calc(100% + 7px); }
 }

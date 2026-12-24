@@ -34,9 +34,9 @@ function renderListings() {
     imageLink.setAttribute('aria-label', `${title} on eBay`);
 
     const image = document.createElement('img');
+    image.loading = 'lazy';
     image.src = `./assets/listings/${id}.webp`;
     image.alt = title;
-    image.loading = index < 3 ? 'eager' : 'lazy';
     image.decoding = 'async';
     image.width = 500;
     image.height = 500;
@@ -55,6 +55,7 @@ function renderListings() {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = 'View on eBay';
+    link.setAttribute('aria-label', `View ${title} on eBay`);
 
     article.append(imageLink, meta, heading, link);
     fragment.append(article);

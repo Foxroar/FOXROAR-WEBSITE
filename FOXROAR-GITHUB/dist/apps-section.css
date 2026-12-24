@@ -6,7 +6,7 @@
 .forms-grid .form-pyramid .form-media img{width:100%;height:clamp(400px,48vw,650px);min-height:0;object-fit:contain;object-position:center;transform:none}
 .form-pyramid .form-media figcaption{position:static;padding:14px 18px;text-align:center;line-height:1.25}
 .studio-gallery .studio-stage-pyramid img{object-fit:contain;object-position:center;transform:none}
-.form-pyramid,.foxroar-apps{scroll-margin-top:140px}
+.form-pyramid{scroll-margin-top:140px}
 .foxroar-apps{padding-block:clamp(58px,8vw,110px)}
 .foxroar-apps-head{max-width:42rem;margin:0 auto 36px;text-align:center}
 .foxroar-apps-head .eyebrow{justify-content:center}

@@ -51,4 +51,12 @@ photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in a
 assert len(photos) == 15 and len({a["href"] for a in photos}) == 15
 assert all(a["href"].startswith("./assets/foxroar-work/bowl-studies/") and a.get("aria-label") for a in photos)
 assert sum("bowl-study-main" in a.get("class", "") for a in photos) == 4
-print("Gallery checks passed (four new vessel groups, fifteen unique photos).")
+assert {"foxroar-apps", "layered-pyramid", "guidance", "worlds"} <= ids
+assert "#foxroar-apps" in links
+assert len([a for tag,a in tags if tag=="a" and a.get("id") in {"guidance","worlds"}]) == 2
+assert "https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" in links
+assert "https://worlds.luxconvergence.com/?from=foxroar" in links
+assert not any("worlds-float" in a.get("class","") for _,a in tags)
+assert "floatingPortals" not in script
+assert "object-fit:contain" in (root / "apps-section.css").read_text()
+print("Gallery checks passed (15 photos, tip-to-base pyramid, two nonfloating app links).")

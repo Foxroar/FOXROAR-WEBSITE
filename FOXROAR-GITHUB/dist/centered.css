@@ -226,3 +226,48 @@ html, body { overflow-x: clip; }
   }
   .worlds-float-label { bottom: calc(100% + 7px); }
 }
+
+/* Fine engraved geometry extends across the wordmark and studio crest, without altering either. */
+.centered-header { isolation:isolate; }
+.centered-header::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:url("./assets/identity/foxroar-geometric-field.svg") center 50% / max(100%, 760px) auto no-repeat;
+  opacity:.29;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#0009 67%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#0009 67%,transparent 100%);
+}
+.centered-header .header-inner { position:relative; z-index:1; }
+.hero-identity-mosaic::before {
+  inset:auto;
+  top:50%;
+  left:50%;
+  width:min(1100px,calc(100vw - 26px));
+  height:115%;
+  transform:translate(-50%,-50%);
+  background:url("./assets/identity/foxroar-geometric-field.svg") center / 100% auto no-repeat;
+  opacity:.52;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,#000d 58%,transparent 80%);
+  mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,#000d 58%,transparent 80%);
+}
+/* The galaxy layer is a light dusting; engraved geometry remains the dominant motif. */
+.hero-identity-mosaic::after {
+  inset:auto;
+  top:50%;
+  left:50%;
+  width:min(1100px,calc(100vw - 26px));
+  height:115%;
+  transform:translate(-50%,-50%);
+  background:url("./assets/identity/foxroar-cosmic-dust.svg") center / 100% auto no-repeat;
+  opacity:.20;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,#000d 58%,transparent 80%);
+  mask-image:radial-gradient(ellipse at 50% 50%,#000 25%,#000d 58%,transparent 80%);
+}
+@media(max-width:760px){
+  .centered-header::before { opacity:.20; }
+  .hero-identity-mosaic::before { background-size:max(100%,680px) auto;opacity:.40; }
+  .hero-identity-mosaic::after { background-size:max(100%,680px) auto;opacity:.14; }
+}

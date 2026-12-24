@@ -51,14 +51,35 @@ photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in a
 assert len(photos) == 15 and len({a["href"] for a in photos}) == 15
 assert all(a["href"].startswith("./assets/foxroar-work/bowl-studies/") and a.get("aria-label") for a in photos)
 assert sum("bowl-study-main" in a.get("class", "") for a in photos) == 4
-assert {"foxroar-apps", "layered-pyramid", "guidance", "worlds"} <= ids
+assert {"foxroar-apps", "layered-pyramid", "guidance", "locals"} <= ids
 assert "#foxroar-apps" in links
-assert len([a for tag,a in tags if tag=="a" and a.get("id") in {"guidance","worlds"}]) == 2
+assert len([a for tag,a in tags if tag=="a" and a.get("id") in {"guidance","locals"}]) == 2
 assert "https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" in links
-assert "https://worlds.luxconvergence.com/?from=foxroar" in links
+assert "https://treasure-coast-local-guide.leapingcow.chatgpt.site/" in links
+assert not any("worlds.luxconvergence.com" in link for link in links)
+assert "Open LOCALS" in html and "Open WORLDS" not in html
 assert not any("worlds-float" in a.get("class","") for _,a in tags)
 assert "floatingPortals" not in script
 assert any(t=="img" and a.get("src")=="./assets/forma-sacra/forma-sacra-icon.svg" for t,a in tags)
 assert 'family=Italiana' in html
 assert "object-fit:contain" in (root / "apps-section.css").read_text()
 print("Gallery checks passed (15 photos, tip-to-base pyramid, two nonfloating app links).")
+
+sections = [a.get("id") for t,a in tags if t == "section"]
+assert sections.index("studio") + 1 == sections.index("foxroar-apps")
+assert sections.index("foxroar-apps") + 1 == sections.index("collection")
+assert links.index("#studio") < links.index("#foxroar-apps") < links.index("#collection")
+assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
+header_css = (root / "centered.css").read_text()
+assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
+assert header_css.count('url("./assets/identity/foxroar-cosmic-dust.svg")') == 1
+assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
+print("Studio → Apps → Collection order, navigation, and geometric field verified.")
+
+assert "opacity:.20" in header_css and "opacity:.52" in header_css
+
+assert html.index('class="hero-identity-mosaic"') < html.index('class="hero-exhibits"') < html.index('class="hero-copy"')
+assert './compact-studio.css' in html and (root / 'compact-studio.css').is_file()
+assert 'Where matter meets <em>meaning.</em>' in html
+assert all(x in html for x in ['Explore the collection','Our story','We work with crystal, resin, drawing, and sound.'])
+print("Product-first order and original opening copy verified.")

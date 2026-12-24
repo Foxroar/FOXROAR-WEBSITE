@@ -34,3 +34,7 @@
 .forma-app .forma-app-emblem{border:0;background:none;box-shadow:none}
 .forma-app .forma-app-emblem img{width:94px;height:94px;border-radius:50%;filter:drop-shadow(0 0 7px rgba(221,173,100,.16))}
 .forma-app h3{color:#f8e9cc;font-family:"Italiana",Georgia,serif;font-weight:400;letter-spacing:.012em}
+
+/* The apps follow immediately after the four studio photographs. */
+.studio.studio-opening { padding-block-end:clamp(22px,3vw,40px); }
+.foxroar-apps { padding-block-start:clamp(34px,4vw,56px); }

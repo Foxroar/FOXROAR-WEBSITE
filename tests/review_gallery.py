@@ -62,3 +62,12 @@ assert any(t=="img" and a.get("src")=="./assets/forma-sacra/forma-sacra-icon.svg
 assert 'family=Italiana' in html
 assert "object-fit:contain" in (root / "apps-section.css").read_text()
 print("Gallery checks passed (15 photos, tip-to-base pyramid, two nonfloating app links).")
+
+sections = [a.get("id") for t,a in tags if t == "section"]
+assert sections.index("studio") + 1 == sections.index("foxroar-apps")
+assert sections.index("foxroar-apps") + 1 == sections.index("collection")
+assert links.index("#studio") < links.index("#foxroar-apps") < links.index("#collection")
+assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
+header_css = (root / "centered.css").read_text()
+assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
+print("Studio → Apps → Collection order, navigation, and geometric field verified.")

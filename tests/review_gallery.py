@@ -64,10 +64,15 @@ assert destinations == {
     "celestial-architecture":"https://celestial-architecture-compass-preview.leapingcow.chatgpt.site/",
 }
 assert all(a.get("target")=="_blank" and {"noopener","noreferrer"} <= set(a.get("rel","").split()) for tag,a in tags if tag=="a" and a.get("id") in destinations)
-assert any(t=="img" and a.get("src")=="./assets/celestial-architecture/alchemical-compass-emblem.svg" and a.get("alt")=="" for t,a in tags)
+assert any(t=="img" and a.get("src")=="./assets/celestial-architecture/alchemical-compass-emblem.svg?v=2" and a.get("alt")=="" for t,a in tags)
 from xml.etree import ElementTree as ET
 emblem = ET.parse(root/"assets/celestial-architecture/alchemical-compass-emblem.svg").getroot()
 assert emblem.attrib["viewBox"]=="0 0 128 128"
+# Large discs must be genuinely transparent, not merely painted to match one card.
+assert emblem.attrib["fill"] == "none"
+ns = {"svg": "http://www.w3.org/2000/svg"}
+assert all(c.get("fill", "none")=="none" for c in emblem.findall("svg:circle", ns) if float(c.get("r", "0")) > 5)
+assert {g.get("id") for g in emblem.findall(".//svg:linearGradient", ns)} == {"gold", "aqua", "violet"}
 assert "Open Celestial Architecture" in html
 apps_css = (root/"apps-section.css").read_text()
 assert "grid-template-columns:repeat(3,minmax(0,1fr))" in apps_css
@@ -75,7 +80,15 @@ assert "@media(min-width:651px) and (max-width:959px)" in apps_css
 assert "grid-template-columns:repeat(2,minmax(0,1fr))" in apps_css
 assert "@media(max-width:650px)" in apps_css and "grid-template-columns:1fr" in apps_css
 assert ".foxroar-apps-grid .celestial-app{grid-column:1/-1;width:calc((100% - 18px)/2)" in apps_css
-assert "white-space:normal;overflow-wrap:anywhere" in apps_css
+assert ".app-entry:focus-visible" in apps_css
+app_entries = [a for tag,a in tags if tag=="a" and a.get("id") in destinations]
+assert len(app_entries) == 3
+assert all(a.get("class") == "app-entry" and a.get("aria-label","").startswith("Open ") for a in app_entries)
+# Each entry wraps its emblem and heading, with descriptions outside.
+import re
+for entry in re.findall(r'<a class="app-entry"[^>]*>(.*?)</a>', html, re.S):
+    assert 'class="app-emblem ' in entry and '<h3>' in entry
+assert not re.search(r'<a class="button button-dark" id="(?:guidance|locals|celestial-architecture)"', html)
 assert "https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" in links
 assert "https://treasure-coast-local-guide.leapingcow.chatgpt.site/" in links
 assert not any("worlds.luxconvergence.com" in link for link in links)

@@ -64,10 +64,15 @@ assert destinations == {
     "celestial-architecture":"https://celestial-architecture-compass-preview.leapingcow.chatgpt.site/",
 }
 assert all(a.get("target")=="_blank" and {"noopener","noreferrer"} <= set(a.get("rel","").split()) for tag,a in tags if tag=="a" and a.get("id") in destinations)
-assert any(t=="img" and a.get("src")=="./assets/celestial-architecture/alchemical-compass-emblem.svg" and a.get("alt")=="" for t,a in tags)
+assert any(t=="img" and a.get("src")=="./assets/celestial-architecture/alchemical-compass-emblem.svg?v=2" and a.get("alt")=="" for t,a in tags)
 from xml.etree import ElementTree as ET
 emblem = ET.parse(root/"assets/celestial-architecture/alchemical-compass-emblem.svg").getroot()
 assert emblem.attrib["viewBox"]=="0 0 128 128"
+# Large discs must be genuinely transparent, not merely painted to match one card.
+assert emblem.attrib["fill"] == "none"
+ns = {"svg": "http://www.w3.org/2000/svg"}
+assert all(c.get("fill", "none")=="none" for c in emblem.findall("svg:circle", ns) if float(c.get("r", "0")) > 5)
+assert {g.get("id") for g in emblem.findall(".//svg:linearGradient", ns)} == {"gold", "aqua", "violet"}
 assert "Open Celestial Architecture" in html
 apps_css = (root/"apps-section.css").read_text()
 assert "grid-template-columns:repeat(3,minmax(0,1fr))" in apps_css

@@ -82,10 +82,10 @@ floatingPortals.forEach((portal) => {
   particleMap.forEach(([x, y, delay], index) => {
     const particle = document.createElement('i');
     const direction = portal.classList.contains('guidance-float') ? -1 : 1;
-    particle.style.setProperty('--x', `${x * direction}px`);
-    particle.style.setProperty('--y', `${y}px`);
+    particle.style.setProperty('--x', `${x * direction / 2}px`);
+    particle.style.setProperty('--y', `${y / 2}px`);
     particle.style.setProperty('--delay', `${delay}ms`);
-    particle.style.setProperty('--size', `${index % 7 === 0 ? 6 : index % 3 === 0 ? 4 : 3}px`);
+    particle.style.setProperty('--size', `${index % 7 === 0 ? 3 : index % 3 === 0 ? 2 : 1.5}px`);
     particles.append(particle);
   });
 

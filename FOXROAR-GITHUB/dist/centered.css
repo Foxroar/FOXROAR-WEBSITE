@@ -46,11 +46,52 @@ html, body { overflow-x: clip; }
   background: radial-gradient(ellipse, #274f7e57, #101d3329 52%, transparent 74%);
 }
 
+.hero-identity-mosaic {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 425px);
+  margin-block-end: -12px;
+}
+
+.hero-identity-mosaic::before {
+  --ivory-orbit: radial-gradient(circle closest-side,
+    transparent calc(100% - 2px), #fff5d9 calc(100% - 1px), transparent);
+  --gold-orbit: radial-gradient(circle closest-side,
+    transparent calc(100% - 2px), #f3c878 calc(100% - 1px), transparent);
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -11% -22% -5%;
+  background:
+    radial-gradient(circle at 20% 45%, #fff5d9 0 1px, #fff5d95c 1.5px, transparent 4px),
+    radial-gradient(circle at 80% 45%, #fff5d9 0 1px, #fff5d95c 1.5px, transparent 4px),
+    radial-gradient(circle at 29% 70%, #f3c878 0 1px, #f3c8785c 1.5px, transparent 4px),
+    radial-gradient(circle at 71% 70%, #f3c878 0 1px, #f3c8785c 1.5px, transparent 4px),
+    var(--ivory-orbit) 12% 46% / 48% 61% no-repeat,
+    var(--ivory-orbit) 88% 46% / 48% 61% no-repeat,
+    var(--gold-orbit) 27% 68% / 38% 51% no-repeat,
+    var(--gold-orbit) 73% 68% / 38% 51% no-repeat,
+    var(--ivory-orbit) 50% 40% / 86% 86% no-repeat;
+  opacity: .15;
+  mask-image: radial-gradient(ellipse at 50% 46%, #000 25%, #000b 55%, transparent 74%);
+}
+
+.hero-identity-mosaic::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 2% -8%;
+  background:
+    radial-gradient(ellipse at 26% 43%, #f8dba41c, transparent 44%),
+    radial-gradient(ellipse at 75% 48%, #f4e9d419, transparent 45%);
+}
+
 .hero-studio-logo {
   display: block;
-  width: min(82%, 340px);
+  width: 100%;
   height: auto;
-  margin-block-end: -12px;
   filter: drop-shadow(0 10px 28px rgba(36, 139, 209, .2));
 }
 
@@ -150,4 +191,38 @@ html, body { overflow-x: clip; }
   .hero-study-primary { grid-column: 1 / -1; }
   .hero-study-mineral, .hero-study-object { grid-column: auto; grid-row: 2; }
   .studio-gallery .studio-visual-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The visual spheres are half-size, with a 44px touch target at every width. */
+.worlds-float {
+  --portal-halo-inset: -4px;
+  --portal-shell-inset: 7px;
+  --portal-orbit-inset: -7.5px;
+  --portal-core: 31px;
+  --portal-trail: 95px;
+  width: 44px;
+}
+
+.worlds-float::before { inset: var(--portal-halo-inset); }
+.worlds-float::after { inset: var(--portal-shell-inset); }
+.worlds-float-orbit { inset: var(--portal-orbit-inset); }
+.worlds-float-core { width: var(--portal-core); height: var(--portal-core); }
+.worlds-float-core::before { inset: 4px; }
+.worlds-float-trail { width: var(--portal-trail); height: var(--portal-trail); }
+.guidance-float-core svg { width: 100%; height: 100%; }
+
+.worlds-float.is-formed:focus-visible {
+  outline: 2px solid #e8ca7d;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .worlds-float {
+    --portal-halo-inset: 1px;
+    --portal-shell-inset: 12px;
+    --portal-orbit-inset: .5px;
+    --portal-core: 23px;
+    --portal-trail: 80px;
+  }
+  .worlds-float-label { bottom: calc(100% + 7px); }
 }

@@ -14,10 +14,12 @@
 .foxroar-apps-head p:not(.eyebrow){color:var(--muted);font-size:1.13rem}
 .foxroar-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .foxroar-app-card{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(26px,4vw,54px);border:1px solid #967b525e;background:radial-gradient(ellipse at 50% 10%,#214b452f,transparent 55%),linear-gradient(150deg,#15141e,#08090d);box-shadow:inset 0 1px #e6c18415}
-.worlds-app{background:radial-gradient(ellipse at 50% 10%,#ad85452b,transparent 55%),linear-gradient(150deg,#191626,#09090d)}
+.locals-app{background:radial-gradient(ellipse at 50% 10%,#34776c38,transparent 55%),linear-gradient(150deg,#152329,#090e12)}
 .app-emblem{display:grid;place-items:center;width:94px;height:94px;margin:0 auto 28px;border-radius:50%;border:1px solid #b0975c9c;background:radial-gradient(circle,#24464599,#0c1117 74%);box-shadow:0 0 24px #9fffd71c,inset 0 0 0 5px #090d13}
 .app-emblem img{width:72px;height:72px;object-fit:contain}
-.worlds-app .app-emblem{background:radial-gradient(circle,#483b2766,#100c15 74%);box-shadow:0 0 24px #f6d58a26,inset 0 0 0 5px #120d16}
+.locals-app .app-emblem{background:radial-gradient(circle,#294f5277,#100e11 74%);box-shadow:0 0 24px #85bcab26,inset 0 0 0 5px #111a1d}
+.locals-app .locals-wordmark{display:inline-block;padding:.12em .37em .18em;border:3px solid #795439;border-radius:4px;background:repeating-linear-gradient(4deg,#d2a6780b 0 1px,transparent 1px 5px),linear-gradient(112deg,#3b281f,#523629 46%,#35241c);box-shadow:inset 0 0 0 1px #ad825955,0 1px 2px #30241c24;color:#eac789;font:400 clamp(2rem,3.1vw,2.75rem)/.9 "Instrument Serif",Georgia,serif;letter-spacing:.015em}
+.locals-app .locals-edition{display:block;margin-top:9px;color:#c8d2c4;font:600 .72rem var(--mono);letter-spacing:.13em;text-transform:uppercase}
 .foxroar-app-card .app-kicker{color:#d5b675;font:600 .75rem var(--mono);text-transform:uppercase;letter-spacing:.13em;margin:0 0 12px}
 .foxroar-app-card h3{font:600 clamp(1.9rem,3.5vw,3rem)/1.05 var(--serif);color:#f4e7cd;margin:0 0 14px}
 .foxroar-app-card p:not(.app-kicker){color:var(--muted);line-height:1.55;max-width:27rem;margin:0 0 28px}

@@ -83,3 +83,6 @@ assert './compact-studio.css' in html and (root / 'compact-studio.css').is_file(
 assert 'Where matter meets <em>meaning.</em>' in html
 assert all(x in html for x in ['Explore the collection','Our story','We work with crystal, resin, drawing, and sound.'])
 print("Product-first order and original opening copy verified.")
+
+assert "margin-block-start:clamp(56px,6vw,82px)" in (root / "compact-studio.css").read_text()
+print("Dedicated responsive spacing below the emblem verified.")

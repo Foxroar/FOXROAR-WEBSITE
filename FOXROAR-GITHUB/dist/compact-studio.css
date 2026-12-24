@@ -60,3 +60,9 @@
   .hero-actions .button { padding-inline:12px; }
   .hero .hero-copy .hero-lede { font-size:1rem; }
 }
+
+/* Intentional breathing room beneath the crest; the rest of the compact flow stays unchanged. */
+.hero-exhibits { margin-block-start:clamp(56px,6vw,82px); }
+@media (max-width:760px) {
+  .hero-exhibits { margin-block-start:clamp(28px,6vw,45px); }
+}

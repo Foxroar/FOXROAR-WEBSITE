@@ -81,6 +81,13 @@ assert "grid-template-columns:repeat(2,minmax(0,1fr))" in apps_css
 assert "@media(max-width:650px)" in apps_css and "grid-template-columns:1fr" in apps_css
 assert ".foxroar-apps-grid .celestial-app{grid-column:1/-1;width:calc((100% - 18px)/2)" in apps_css
 assert ".app-entry:focus-visible" in apps_css
+assert ".app-entry:active .app-emblem" in apps_css and ".app-entry.is-pressed .app-emblem" in apps_css
+assert "prefers-reduced-motion:reduce" in apps_css and "drop-shadow(0 0 18px var(--app-glow))" in apps_css
+assert 'entry.classList.add("is-pressed")' in script
+assert 'setTimeout(() => entry.classList.remove("is-pressed"), 420)' in script
+# Native link is not prevented or delayed by glow.
+glow = script.split("// Immediate visual feedback", 1)[1]
+assert "preventDefault" not in glow and "window.open" not in glow
 app_entries = [a for tag,a in tags if tag=="a" and a.get("id") in destinations]
 assert len(app_entries) == 3
 assert all(a.get("class") == "app-entry" and a.get("aria-label","").startswith("Open ") for a in app_entries)

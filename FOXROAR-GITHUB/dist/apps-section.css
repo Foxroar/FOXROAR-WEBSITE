@@ -30,8 +30,15 @@
 .foxroar-app-card .app-entry{display:flex;flex-direction:column;align-items:center;max-width:100%;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:8px}
 .foxroar-app-card .app-entry:focus-visible{outline:2px solid #efd7a4;outline-offset:5px}
 .foxroar-app-card .app-entry:hover h3,.foxroar-app-card .app-entry:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
-.foxroar-app-card .app-entry:active .app-emblem{opacity:.8}
-@media(hover:hover){.foxroar-app-card .app-entry:hover .app-emblem{filter:brightness(1.18)}}
+/* Native links open immediately; their emblems light up on pointer or keyboard interaction. */
+.forma-app{--app-glow:#c8a3ef}
+.locals-app{--app-glow:#8febce}
+.celestial-app{--app-glow:#f6cd80}
+.foxroar-app-card .app-entry .app-emblem{transition:filter .16s ease,transform .16s ease}
+.foxroar-app-card .app-entry:focus-visible .app-emblem{filter:brightness(1.25) drop-shadow(0 0 12px var(--app-glow))}
+@media(hover:hover){.foxroar-app-card .app-entry:hover .app-emblem{filter:brightness(1.18) drop-shadow(0 0 6px var(--app-glow))}}
+.foxroar-app-card .app-entry:active .app-emblem,.foxroar-app-card .app-entry.is-pressed .app-emblem{filter:brightness(1.55) drop-shadow(0 0 9px var(--app-glow)) drop-shadow(0 0 18px var(--app-glow));transform:scale(1.045);transition:none}
+@media(prefers-reduced-motion:reduce){.foxroar-app-card .app-entry .app-emblem,.foxroar-app-card .app-entry:active .app-emblem,.foxroar-app-card .app-entry.is-pressed .app-emblem{transition:none;transform:none}}
 @media(max-width:650px){
  .foxroar-apps-grid{grid-template-columns:1fr}
  .forms-grid .form-pyramid .form-media img{height:clamp(330px,105vw,510px)}

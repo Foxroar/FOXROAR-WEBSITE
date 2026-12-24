@@ -58,5 +58,7 @@ assert "https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" in lin
 assert "https://worlds.luxconvergence.com/?from=foxroar" in links
 assert not any("worlds-float" in a.get("class","") for _,a in tags)
 assert "floatingPortals" not in script
+assert any(t=="img" and a.get("src")=="./assets/forma-sacra/forma-sacra-icon.svg" for t,a in tags)
+assert 'family=Italiana' in html
 assert "object-fit:contain" in (root / "apps-section.css").read_text()
 print("Gallery checks passed (15 photos, tip-to-base pyramid, two nonfloating app links).")

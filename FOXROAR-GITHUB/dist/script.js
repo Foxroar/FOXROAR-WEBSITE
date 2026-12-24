@@ -64,3 +64,14 @@ function renderListings() {
 }
 
 renderListings();
+
+
+// Immediate visual feedback for quick touches; never intercept or delay the native link.
+document.querySelectorAll(".app-entry").forEach((entry) => {
+  let glowTimer;
+  entry.addEventListener("click", () => {
+    entry.classList.add("is-pressed");
+    clearTimeout(glowTimer);
+    glowTimer = setTimeout(() => entry.classList.remove("is-pressed"), 420);
+  });
+});

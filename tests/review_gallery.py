@@ -69,5 +69,7 @@ assert sections.index("foxroar-apps") + 1 == sections.index("collection")
 assert links.index("#studio") < links.index("#foxroar-apps") < links.index("#collection")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
 header_css = (root / "centered.css").read_text()
-assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
+assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 1
+assert header_css.count('url("./assets/identity/foxroar-spiral-galaxies.svg")') == 1
+assert (root / 'assets/identity/foxroar-spiral-galaxies.svg').is_file()
 print("Studio → Apps → Collection order, navigation, and geometric field verified.")

@@ -77,3 +77,9 @@ assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
 print("Studio → Apps → Collection order, navigation, and geometric field verified.")
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
+
+assert html.index('class="hero-identity-mosaic"') < html.index('class="hero-exhibits"') < html.index('class="hero-copy"')
+assert './compact-studio.css' in html and (root / 'compact-studio.css').is_file()
+assert 'Where matter meets <em>meaning.</em>' in html
+assert all(x in html for x in ['Explore the collection','Our story','We work with crystal, resin, drawing, and sound.'])
+print("Product-first order and original opening copy verified.")

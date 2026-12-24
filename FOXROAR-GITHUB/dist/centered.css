@@ -194,6 +194,10 @@ html, body { overflow-x: clip; }
 }
 
 /* The visual spheres are half-size, with a 44px touch target at every width. */
+@media (max-width: 360px) {
+  html { scroll-padding-top: 151px; }
+}
+
 .worlds-float {
   --portal-halo-inset: -4px;
   --portal-shell-inset: 7px;

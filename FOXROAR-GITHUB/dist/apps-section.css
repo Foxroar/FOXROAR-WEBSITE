@@ -27,8 +27,11 @@
 .foxroar-app-card .app-kicker{color:#d5b675;font:600 .75rem var(--mono);text-transform:uppercase;letter-spacing:.13em;margin:0 0 12px}
 .foxroar-app-card h3{font:600 clamp(1.9rem,3.5vw,3rem)/1.05 var(--serif);color:#f4e7cd;margin:0 0 14px}
 .foxroar-app-card p:not(.app-kicker){color:var(--muted);line-height:1.55;max-width:27rem;margin:0 0 28px}
-.foxroar-app-card .button{margin-top:auto;min-width:0;justify-content:center}
-.foxroar-app-card .button:focus-visible{outline:2px solid #efd7a4;outline-offset:3px}
+.foxroar-app-card .app-entry{display:flex;flex-direction:column;align-items:center;max-width:100%;min-width:0;color:inherit;text-decoration:none;cursor:pointer;border-radius:8px}
+.foxroar-app-card .app-entry:focus-visible{outline:2px solid #efd7a4;outline-offset:5px}
+.foxroar-app-card .app-entry:hover h3,.foxroar-app-card .app-entry:focus-visible h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.foxroar-app-card .app-entry:active .app-emblem{opacity:.8}
+@media(hover:hover){.foxroar-app-card .app-entry:hover .app-emblem{filter:brightness(1.18)}}
 @media(max-width:650px){
  .foxroar-apps-grid{grid-template-columns:1fr}
  .forms-grid .form-pyramid .form-media img{height:clamp(330px,105vw,510px)}
@@ -50,4 +53,7 @@
 .celestial-app .celestial-app-emblem{border:0;background:none;box-shadow:none}
 .celestial-app .celestial-app-emblem img{width:94px;height:94px;object-fit:contain;filter:drop-shadow(0 0 7px #9fd3d02a)}
 .celestial-app h3{font-family:"Italiana",Georgia,serif;color:#f6e3bd;font-weight:400;line-height:1.08;overflow-wrap:anywhere}
-.foxroar-app-card .button{max-width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}
+
+
+/* The app logo is the entry point: no redundant call-to-action row. */
+.foxroar-app-card > p:last-child{margin-block-end:0}

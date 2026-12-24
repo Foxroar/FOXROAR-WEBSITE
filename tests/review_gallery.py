@@ -43,4 +43,12 @@ for tag, attrs in tags:
         value = attrs.get(key, "")
         if value.startswith("./"):
             assert (root / urlsplit(value).path).is_file(), (tag, value)
-print("Gallery checks passed.")
+# The new studies preserve the existing collection and keep their photos local.
+assert {"bowl-studies", "bowl-photo-viewer", "bowl-photo-enlarged"} <= ids
+studies = [attrs for tag, attrs in tags if tag == "article" and attrs.get("class") == "bowl-study"]
+assert len(studies) == 4
+photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in attrs.get("class", "")]
+assert len(photos) == 15 and len({a["href"] for a in photos}) == 15
+assert all(a["href"].startswith("./assets/foxroar-work/bowl-studies/") and a.get("aria-label") for a in photos)
+assert sum("bowl-study-main" in a.get("class", "") for a in photos) == 4
+print("Gallery checks passed (four new vessel groups, fifteen unique photos).")

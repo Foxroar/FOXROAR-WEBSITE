@@ -17,7 +17,9 @@ page = Page()
 page.feed(html)
 tags = page.elements
 links = [attrs.get("href", "") for tag, attrs in tags if tag == "a"]
-ids = {attrs["id"] for _, attrs in tags if "id" in attrs}
+id_values = [attrs["id"] for _, attrs in tags if "id" in attrs]
+assert len(id_values) == len(set(id_values)), "Duplicate IDs"
+ids = set(id_values)
 
 assert {"collection", "sound", "motion", "contact"} <= ids
 assert {"#collection", "#sound"} <= set(links)
@@ -51,9 +53,29 @@ photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in a
 assert len(photos) == 15 and len({a["href"] for a in photos}) == 15
 assert all(a["href"].startswith("./assets/foxroar-work/bowl-studies/") and a.get("aria-label") for a in photos)
 assert sum("bowl-study-main" in a.get("class", "") for a in photos) == 4
-assert {"foxroar-apps", "layered-pyramid", "guidance", "locals"} <= ids
+assert {"foxroar-apps", "layered-pyramid", "guidance", "locals", "celestial-architecture"} <= ids
 assert "#foxroar-apps" in links
-assert len([a for tag,a in tags if tag=="a" and a.get("id") in {"guidance","locals"}]) == 2
+cards = [a for tag,a in tags if tag=="article" and "foxroar-app-card" in a.get("class","").split()]
+assert len(cards) == 3
+destinations = {a["id"]: a["href"] for tag,a in tags if tag=="a" and a.get("id") in {"guidance","locals","celestial-architecture"}}
+assert destinations == {
+    "guidance":"https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar",
+    "locals":"https://treasure-coast-local-guide.leapingcow.chatgpt.site/",
+    "celestial-architecture":"https://celestial-architecture-compass-preview.leapingcow.chatgpt.site/",
+}
+assert all(a.get("target")=="_blank" and {"noopener","noreferrer"} <= set(a.get("rel","").split()) for tag,a in tags if tag=="a" and a.get("id") in destinations)
+assert any(t=="img" and a.get("src")=="./assets/celestial-architecture/alchemical-compass-emblem.svg" and a.get("alt")=="" for t,a in tags)
+from xml.etree import ElementTree as ET
+emblem = ET.parse(root/"assets/celestial-architecture/alchemical-compass-emblem.svg").getroot()
+assert emblem.attrib["viewBox"]=="0 0 128 128"
+assert "Open Celestial Architecture" in html
+apps_css = (root/"apps-section.css").read_text()
+assert "grid-template-columns:repeat(3,minmax(0,1fr))" in apps_css
+assert "@media(min-width:651px) and (max-width:959px)" in apps_css
+assert "grid-template-columns:repeat(2,minmax(0,1fr))" in apps_css
+assert "@media(max-width:650px)" in apps_css and "grid-template-columns:1fr" in apps_css
+assert ".foxroar-apps-grid .celestial-app{grid-column:1/-1;width:calc((100% - 18px)/2)" in apps_css
+assert "white-space:normal;overflow-wrap:anywhere" in apps_css
 assert "https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" in links
 assert "https://treasure-coast-local-guide.leapingcow.chatgpt.site/" in links
 assert not any("worlds.luxconvergence.com" in link for link in links)
@@ -63,7 +85,7 @@ assert "floatingPortals" not in script
 assert any(t=="img" and a.get("src")=="./assets/forma-sacra/forma-sacra-icon.svg" for t,a in tags)
 assert 'family=Italiana' in html
 assert "object-fit:contain" in (root / "apps-section.css").read_text()
-print("Gallery checks passed (15 photos, tip-to-base pyramid, two nonfloating app links).")
+print("Gallery checks passed (15 photos, tip-to-base pyramid, three nonfloating app links).")
 
 sections = [a.get("id") for t,a in tags if t == "section"]
 assert sections.index("studio") + 1 == sections.index("foxroar-apps")

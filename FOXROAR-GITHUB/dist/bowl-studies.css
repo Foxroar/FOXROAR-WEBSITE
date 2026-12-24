@@ -1,0 +1,21 @@
+.bowl-studies{grid-column:1/-1;padding:clamp(18px,3.8vw,56px);border-top:1px solid var(--line);background:linear-gradient(145deg,#18131d,#0c0b0e 65%);min-width:0}
+.bowl-studies-head{text-align:center;margin:0 auto 30px;max-width:40rem}
+.bowl-studies-head .eyebrow{justify-content:center}
+.bowl-studies-head h4{font:600 clamp(2.15rem,4.5vw,3.6rem)/1.05 var(--serif);margin:14px 0 12px;color:#eee2c8}
+.bowl-studies-head p:not(.eyebrow){color:var(--muted);margin:0}
+.bowl-studies-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.bowl-study{border:1px solid var(--line);background:#101013;padding:clamp(12px,2vw,24px);min-width:0}
+.bowl-study h5{font:600 clamp(1.5rem,2.2vw,2rem)/1.1 var(--serif);color:#e9d6af;margin:0 0 8px}
+.bowl-study p{font-size:1rem;line-height:1.35;min-height:2.7em;margin:0 0 15px;color:#c9c0cc}
+.bowl-study-images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.bowl-study-photo{min-width:0;display:block;overflow:hidden;border:1px solid #c8a15a40;background:#0a090d;aspect-ratio:1;cursor:zoom-in}
+.bowl-study-main{grid-column:1/-1;aspect-ratio:4/3}
+.bowl-study-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.bowl-study-photo:focus-visible,.bowl-study-photo:hover{outline:2px solid #e9cd96;outline-offset:2px}
+.bowl-photo-dialog{width:min(92vw,860px);max-width:92vw;padding:12px 16px 16px;border:1px solid #97764e;background:#100e14;color:#efe5d6;max-height:92dvh;overflow:auto}
+.bowl-photo-dialog::backdrop{background:#050407e8}
+.bowl-photo-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.bowl-photo-dialog h2{font:600 clamp(1.25rem,3vw,2rem)/1.15 var(--serif);margin:0}
+.bowl-photo-dialog button{min-height:44px;padding:8px 12px;border:1px solid #9c7f54;background:#241d2b;color:#f5dfb5;font:600 1rem var(--serif);cursor:pointer;white-space:nowrap}
+.bowl-photo-dialog img{display:block;margin:auto;width:100%;height:auto;max-height:74dvh;object-fit:contain}
+@media(max-width:650px){.bowl-studies-grid{grid-template-columns:1fr;gap:14px}.bowl-study p{min-height:0}.bowl-studies-head{margin-bottom:20px}}

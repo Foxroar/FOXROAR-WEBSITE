@@ -64,35 +64,3 @@ function renderListings() {
 }
 
 renderListings();
-
-const floatingPortals = document.querySelectorAll('.worlds-float');
-const particleMap = [
-  [-264,-168,0],[-208,-238,70],[-146,-118,130],[-318,-72,190],[-94,-286,250],
-  [-236,-34,310],[-176,-194,370],[-62,-156,430],[-286,-226,490],[-128,-248,550],
-  [-344,-138,610],[-42,-222,670],[-218,-112,730],[-116,-72,790],[-304,-18,850],
-  [-72,-304,910],[-194,-276,970],[-252,-156,1030],[-38,-94,1090],[-152,-216,1150],
-  [-332,-252,1210],[-102,-132,1270],[-276,-96,1330],[-52,-262,1390],[-184,-54,1450],
-  [-226,-310,1510],[-124,-176,1570],[-292,-188,1630],[-76,-42,1690],[-168,-332,1750]
-];
-
-floatingPortals.forEach((portal) => {
-  const particles = portal.querySelector('[data-portal-particles]');
-  if (!particles) return;
-
-  particleMap.forEach(([x, y, delay], index) => {
-    const particle = document.createElement('i');
-    const direction = portal.classList.contains('guidance-float') ? -1 : 1;
-    particle.style.setProperty('--x', `${x * direction / 2}px`);
-    particle.style.setProperty('--y', `${y / 2}px`);
-    particle.style.setProperty('--delay', `${delay}ms`);
-    particle.style.setProperty('--size', `${index % 7 === 0 ? 3 : index % 3 === 0 ? 2 : 1.5}px`);
-    particles.append(particle);
-  });
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    portal.classList.add('is-coalescing', 'is-formed');
-  } else {
-    requestAnimationFrame(() => portal.classList.add('is-coalescing'));
-    window.setTimeout(() => portal.classList.add('is-formed'), 3000);
-  }
-});

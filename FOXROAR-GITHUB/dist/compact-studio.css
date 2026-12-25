@@ -84,3 +84,6 @@
 @media(hover:hover) {
   .listing-photo-link:hover .listing-photo-badge { color:#16130d; background:#efd7a4; }
 }
+
+/* Decorative gallery frame must never intercept taps on a product image. */
+.studio-gallery::after { pointer-events:none; }

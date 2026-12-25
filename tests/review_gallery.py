@@ -143,3 +143,4 @@ for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(
     assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' in inner
 assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 2
 print("Two exact static product photo links and six native collection product routes verified.")
+assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()

@@ -66,3 +66,24 @@
 @media (max-width:760px) {
   .hero-exhibits { margin-block-start:clamp(28px,6vw,45px); }
 }
+
+/* Only photos with an exact, catalog-backed eBay item link get a purchase cue. */
+.listing-photo-link { position:relative; cursor:pointer; }
+.studio-listing-photo { position:absolute; inset:0; display:block; }
+.studio-stage-crystal figcaption { pointer-events:none; }
+.listing-photo-badge {
+  position:absolute; z-index:2; inset:7px 7px auto auto;
+  padding:4px 8px; color:#f5e2b1; background:#10141bea;
+  border:1px solid #d7ba7c80; border-radius:3px;
+  font:600 .72rem/1.25 var(--mono); text-decoration:none;
+  pointer-events:none;
+}
+.listing-photo-link:focus-visible { outline:2px solid #efd7a4; outline-offset:-4px; z-index:3; }
+.listing-photo-link:focus-visible .listing-photo-badge,
+.listing-photo-link:active .listing-photo-badge { color:#16130d; background:#efd7a4; }
+@media(hover:hover) {
+  .listing-photo-link:hover .listing-photo-badge { color:#16130d; background:#efd7a4; }
+}
+
+/* Decorative gallery frame must never intercept taps on a product image. */
+.studio-gallery::after { pointer-events:none; }

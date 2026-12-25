@@ -27,11 +27,9 @@ function renderListings() {
     article.className = 'collection-card';
 
     const imageLink = document.createElement('a');
-    imageLink.className = 'card-image';
+    imageLink.className = 'card-image listing-photo-link';
     imageLink.href = url;
-    imageLink.target = '_blank';
-    imageLink.rel = 'noopener noreferrer';
-    imageLink.setAttribute('aria-label', `${title} on eBay`);
+    imageLink.setAttribute('aria-label', `View ${title} on eBay`);
 
     const image = document.createElement('img');
     image.loading = 'lazy';
@@ -40,7 +38,11 @@ function renderListings() {
     image.decoding = 'async';
     image.width = 500;
     image.height = 500;
-    imageLink.append(image);
+    const badge = document.createElement('span');
+    badge.className = 'listing-photo-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = 'eBay ↗';
+    imageLink.append(image, badge);
 
     const meta = document.createElement('p');
     meta.className = 'card-index';

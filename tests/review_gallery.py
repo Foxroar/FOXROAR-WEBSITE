@@ -128,3 +128,19 @@ print("Product-first order and original opening copy verified.")
 
 assert "margin-block-start:clamp(56px,6vw,82px)" in (root / "compact-studio.css").read_text()
 print("Dedicated responsive spacing below the emblem verified.")
+
+
+# Direct shopping is limited to exact catalog photo IDs; unlisted artwork stays a study.
+static_photo_links = [a for tag, a in tags if tag == "a" and "listing-photo-link" in a.get("class", "").split()]
+assert len(static_photo_links) == 2
+for a in static_photo_links:
+    assert a["href"] == "https://www.ebay.com/itm/365027059448"
+    assert not a.get("target") and a.get("aria-label", "").startswith("View ")
+    assert '365027059448' in listings
+assert script.count("imageLink.href = url;") == 1
+assert "imageLink.target" not in script and "imageLink.append(image, badge)" in script
+for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(.*?)</a>', html, re.S):
+    assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' in inner
+assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 2
+print("Two exact static product photo links and six native collection product routes verified.")
+assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()

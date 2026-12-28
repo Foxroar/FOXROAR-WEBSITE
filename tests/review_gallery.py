@@ -141,11 +141,11 @@ for a in static_photo_links:
     assert not a.get("target") and a.get("aria-label", "").startswith("View ")
     assert '365027059448' in listings
 assert script.count("imageLink.href = url;") == 1
-assert "imageLink.target" not in script and "imageLink.append(image, badge)" in script
+assert "imageLink.target" not in script and "imageLink.append(image)" in script
 for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(.*?)</a>', html, re.S):
     assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' not in inner
 assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 1
-print("One exact showcase photo link without badge and six native collection product routes verified.")
+print("One exact showcase photo link without badge and native collection product routes verified.")
 assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()
 
 
@@ -164,6 +164,33 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=6" in html
+assert "compact-studio.css?v=7" in html
 assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")
+
+# The grouped collection must not silently invent an item or use another item's photo.
+group_text = script.split("const collectionGroups = [", 1)[1].split("function renderListings", 1)[0]
+groups = re.findall(r"title: '([^']+)', id: '([^']+)', items: \[(.*?)\]\}", group_text, re.S)
+assert [(title, ident) for title, ident, _ in groups] == [
+    ("Crystals & minerals", "crystals"), ("Handmade orgonite", "orgonite-collection"),
+    ("Original artwork", "original-artwork")]
+catalog = dict(re.findall(r'\["(\d+)", "([^"]+)"\]', listings))
+all_ids = []
+for (title, _, items), expected in zip(groups, (12, 3, 1)):
+    ids_in_group = re.findall(r"\['(\d+)', '[^']+'\]", items)
+    assert len(ids_in_group) == expected
+    for item_id in ids_in_group:
+        assert item_id in catalog and (root / "assets/listings" / (item_id + ".webp")).is_file()
+        if title == "Handmade orgonite":
+            assert "pyramid" in catalog[item_id].lower()
+        elif title == "Original artwork":
+            assert "painting" in catalog[item_id].lower()
+        else:
+            assert not re.search("orgonite|painting|giza pyramid", catalog[item_id], re.I)
+    all_ids.extend(ids_in_group)
+assert len(set(all_ids)) == 16
+assert "link.href = url;" in script and "imageLink.href = url;" in script
+assert "listing-photo-badge" not in script
+assert "grid-template-columns:repeat(3,minmax(0,1fr))" in compact
+assert "See each listing on eBay for current availability." in html
+print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")

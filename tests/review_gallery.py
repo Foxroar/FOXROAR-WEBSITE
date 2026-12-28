@@ -110,8 +110,9 @@ print("Gallery checks passed (15 photos, tip-to-base pyramid, three nonfloating 
 sections = [a.get("id") for t,a in tags if t == "section"]
 assert sections.index("top") + 1 == sections.index("foxroar-apps")
 assert sections.index("foxroar-apps") + 1 == sections.index("collection")
-assert sections.index("collection") + 1 == sections.index("orgonite")
-assert sections.index("orgonite") < sections.index("bowl-studies") < sections.index("sacred-geometry") < sections.index("motion")
+assert sections.index("collection") + 1 == sections.index("sacred-geometry")
+assert sections.index("sacred-geometry") + 1 == sections.index("orgonite")
+assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("bowl-studies") < sections.index("motion")
 assert "studio" in ids and "studio" not in sections
 assert links.index("#studio") < links.index("#collection") < links.index("#foxroar-apps")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
@@ -119,7 +120,7 @@ header_css = (root / "centered.css").read_text()
 assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
 assert header_css.count('url("./assets/identity/foxroar-cosmic-dust.svg")') == 1
 assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
-print("Studio → Apps spheres → Collection → Orgonite → Sacred Geometry order, navigation, and geometric field verified.")
+print("Studio → Apps spheres → Collection → Sacred Geometry → Orgonite order, navigation, and geometric field verified.")
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
 
@@ -206,7 +207,7 @@ assert "See each listing on eBay for current availability." in html
 print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")
 
 geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]
-orgonite_section = html.split('id="orgonite"', 1)[1].split('id="sacred-geometry"', 1)[0]
+orgonite_section = html.split('id="orgonite"', 1)[1].split('id="motion"', 1)[0]
 assert '<h2 id="sacred-geometry-title">Sacred Geometry</h2>' in geometry_section
 assert "geometry-studies" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
 assert "sacred-geometry-triad.jpg" in geometry_section
@@ -234,13 +235,23 @@ assert len(re.findall(r'class="studio-photo"', pyramid)) == 6
 assert "pyramid-original-photo" in pyramid and "orgonite-pyramid-copper.jpg" in pyramid
 assert "pyramid-" not in recent_orgonite
 assert html.count('class="bowl-more"') == 4
-assert sections.index("orgonite") < sections.index("layered-pyramid") < sections.index("sacred-geometry")
+assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("layered-pyramid")
 new_photos = [a for t,a in tags if t=="a" and a.get("class")=="studio-photo"]
 assert len(new_photos)==21 and len({a["href"] for a in new_photos})==21
 assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.get("aria-label") and a.get("target")=="_blank" for a in new_photos)
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive.css?v=2" in html
+assert "studio-photo-archive.css?v=3" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")
+
+# Fox's new navigation and flowing vessel display retain all existing content.
+portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
+assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
+assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
+photo_css = (root / "studio-photo-archive.css").read_text()
+assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
+assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
+assert "height:clamp(175px,23vw,235px)" in photo_css
+print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")

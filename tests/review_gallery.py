@@ -49,7 +49,7 @@ for tag, attrs in tags:
 assert {"bowl-studies", "bowl-photo-viewer", "bowl-photo-enlarged"} <= ids
 studies = [attrs for tag, attrs in tags if tag == "article" and attrs.get("class") == "bowl-study"]
 assert len(studies) == 8
-photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in attrs.get("class", "")]
+photos = [attrs for tag, attrs in tags if tag == "a" and "bowl-study-photo" in attrs.get("class", "") and "pyramid-study-photo" not in attrs.get("class", "")]
 assert len(photos) == 25 and len({a["href"] for a in photos}) == 24
 assert sum("featured-bowl-photo" in a.get("class", "") for a in photos)==1
 assert all(a["href"].startswith("./assets/foxroar-work/") and a.get("aria-label") for a in photos)
@@ -234,8 +234,15 @@ recent_orgonite = html.split('id="bowl-studies"', 1)[1].split('</section>', 1)[0
 assert len(re.findall(r'class="studio-photo"', recent_geometry)) == 8
 assert len([a for a in photos if "/dec28-studies/" in a["href"]]) == 7
 pyramid = html.split('id="layered-pyramid"', 1)[1].split("</section>", 1)[0]
-assert len(re.findall(r'class="studio-photo"', pyramid)) == 6
-assert "pyramid-original-photo" in pyramid and "orgonite-pyramid-copper.jpg" in pyramid
+pyramid_photos = [a for t,a in tags if t=="a" and "pyramid-study-photo" in a.get("class","").split()]
+assert len(pyramid_photos)==8 and len({a["href"] for a in pyramid_photos})==7
+assert sum("featured-pyramid-photo" in a.get("class","").split() for a in pyramid_photos)==1
+assert sum("bowl-study-main" in a.get("class","").split() for a in pyramid_photos)==3
+assert all("bowl-study-photo" in a["class"].split() and a.get("aria-label") for a in pyramid_photos)
+assert "orgonite-pyramid-copper.jpg" in pyramid
+assert len(re.findall(r'class="bowl-study pyramid-study"', pyramid)) == 3
+assert pyramid.count('class="bowl-more pyramid-more"')==2
+assert any(tag=="div" and a.get("class")=="bowl-studies-grid pyramid-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags)
 assert "pyramid-" not in recent_orgonite
 assert html.count('class="bowl-more"') == 6
 assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("layered-pyramid")
@@ -245,7 +252,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-d927a2c4.css" in html
+assert "studio-photo-archive-641d4d0c.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -253,13 +260,13 @@ print("21 curated new photographs, separate studio galleries, all local image pa
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-d927a2c4.css").read_text()
+photo_css = (root / "studio-photo-archive-641d4d0c.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-d927a2c4.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-641d4d0c.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -270,4 +277,9 @@ assert any(tag=="section" and attrs.get("id")=="bowl-studies" and attrs.get("ari
 assert orgonite_section.split('class="featured-bowl"', 1)[1].split('class="bowl-studies-grid"', 1)[0].count("<p>")==0
 assert "Signature form</p>" not in orgonite_section and "The central expression of the collection" not in orgonite_section
 assert "black-gold-center.jpg" in orgonite_section and "orgonite-bowl-emerald.jpg" in orgonite_section and "orgonite-bowl-sunlit.jpg" in orgonite_section
-print("Featured bowl and unified carousel with all previously shown photos verified.")
+assert orgonite_section.index('class="gallery-heroes"') < orgonite_section.index('class="featured-bowl"') < orgonite_section.index('class="featured-pyramid"') < orgonite_section.index('id="bowl-studies"') < orgonite_section.index('id="layered-pyramid"') < orgonite_section.index('<h3>Custom pieces</h3>')
+assert re.search(r'</figure>\s*</div>\s*<section class="bowl-studies" id="bowl-studies"',orgonite_section)
+assert re.search(r'</section>\s*<section class="bowl-studies pyramid-carousel" id="layered-pyramid"',orgonite_section)
+assert "grid-template-columns:repeat(2,minmax(0,1fr))" in photo_css and "object-fit:contain" in photo_css
+assert ".orgonite .pyramid-studies-grid" in photo_css and "grid-auto-columns:clamp(200px,43%,440px)" in photo_css
+print("Paired bowl and pyramid heroes; separate adjacent swipeable galleries retain all 24 bowl and 7 pyramid images.")

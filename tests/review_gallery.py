@@ -164,7 +164,7 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=7" in html
+assert "compact-studio.css?v=8" in html
 assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")
 
@@ -194,3 +194,13 @@ assert "listing-photo-badge" not in script
 assert "grid-template-columns:repeat(3,minmax(0,1fr))" in compact
 assert "See each listing on eBay for current availability." in html
 print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")
+
+geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]
+orgonite_section = html.split('id="orgonite"', 1)[1].split('id="motion"', 1)[0]
+assert '<h2 id="sacred-geometry-title">Sacred Geometry</h2>' in geometry_section
+assert "geometry-studies" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
+assert "sacred-geometry-triad.jpg" in geometry_section
+assert '<h2 id="orgonite-title">Orgonite</h2>' in orgonite_section
+assert "geometry-studies" not in orgonite_section
+assert "bowl-studies" in orgonite_section and "layered-pyramid" in orgonite_section
+print("Dedicated sacred geometry and orgonite sections verified.")

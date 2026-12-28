@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="./materials.css">
   <link rel="stylesheet" href="./bowl-studies.css">
   <link rel="stylesheet" href="./apps-section.css?v=9">
-  <link rel="stylesheet" href="./compact-studio.css?v=8">
+  <link rel="stylesheet" href="./compact-studio.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,14 +29,35 @@
   <header class="site-header centered-header">
     <div class="header-inner shell">
       <a class="brand" href="#top" aria-label="FOXROAR home"><img src="./assets/identity/foxroar-studios-wordmark-v1.webp" alt="" width="2172" height="724"></a>
-      <nav aria-label="Primary navigation"><a href="#studio">The studio</a><a href="#foxroar-apps">Apps</a><a href="#collection">Collection</a><a href="#motion">Motion</a><a href="#sound">Audio</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Primary navigation"><a href="#studio">The studio</a><a href="#collection">Collection</a><a href="#foxroar-apps">Apps</a><a href="#motion">Motion</a><a href="#sound">Audio</a><a href="#contact">Contact</a></nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero shell" id="top" aria-labelledby="hero-title">
-      <div class="hero-identity-mosaic">
+      <div class="hero-identity-mosaic" id="studio">
         <img class="hero-studio-logo" src="./assets/identity/foxroar-studios-lab-metallic-v1.webp" alt="FOXROAR Studios Lab" width="1200" height="938" fetchpriority="high">
       </div>
+      <div class="hero-copy studio-signature">
+        <h1 id="hero-title">Nature reveals patterns. Imagination gives them form.</h1>
+        <p class="hero-lede">From the symmetry of a crystal to the landscapes I hear in music, I turn curiosity into art, sound and tools for discovery.</p>
+      </div>
+      <a class="app-observatory-portal" href="#foxroar-apps" aria-label="Explore FOXROAR Apps">
+        <span class="portal-orb" aria-hidden="true">
+          <svg viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="42" cy="42" r="37" stroke="#c8a15a" stroke-opacity=".75"/>
+            <circle cx="42" cy="42" r="29" stroke="#b5a0da" stroke-opacity=".6" stroke-dasharray="1 4"/>
+            <ellipse cx="42" cy="42" rx="15" ry="30" stroke="#d9bf86" transform="rotate(45 42 42)"/>
+            <ellipse cx="42" cy="42" rx="15" ry="30" stroke="#8fd5cd" transform="rotate(-45 42 42)"/>
+            <circle cx="42" cy="42" r="11" stroke="#f3dcaa" stroke-width="1.5"/>
+            <circle cx="42" cy="42" r="4" fill="#f7e7ba"/>
+            <circle cx="42" cy="5" r="2.5" fill="#e4c584"/>
+            <circle cx="79" cy="42" r="2.5" fill="#a1d9cf"/>
+            <circle cx="42" cy="79" r="2.5" fill="#e4c584"/>
+            <circle cx="5" cy="42" r="2.5" fill="#c7b4e4"/>
+          </svg>
+        </span>
+        <span class="portal-label">Explore Apps</span>
+      </a>
       <figure class="studio-image studio-gallery hero-exhibits studio-showcase">
         <div class="studio-visual-grid">
           <figure class="studio-stage studio-stage-geometry"><img src="./assets/foxroar-work/sacred-geometry-jewel.jpg" alt="Original jewel-toned sacred geometry drawing by FOXROAR" loading="eager"><figcaption><small>01 · Pattern</small><span>Sacred geometry</span></figcaption></figure>
@@ -47,26 +68,17 @@
         <span class="image-sigil" aria-hidden="true"></span>
         <figcaption class="sr-only">FOXROAR process from sacred geometry and natural crystal to handmade orgonite bowls and pyramids</figcaption>
       </figure>
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Crystalline Ascension by FOXROAR</p>
-        <h1 id="hero-title">Where matter meets <em>meaning.</em></h1>
-        <p class="hero-lede">We work with crystal, resin, drawing, and sound. The patterns we observe in nature give us a way to explore the connection we feel between science and spirit.</p>
-        <div class="hero-actions"><a class="button button-light" href="#collection">Explore the collection</a><a class="button button-dark" href="#studio">Our story</a></div>
-      </div>
     </section>
-    <section class="studio studio-opening section shell" id="studio" aria-labelledby="studio-title">
-      <div class="studio-copy">
-        <p class="eyebrow"><span></span> The studio</p>
-        <h2 id="studio-title">A practice of attention.</h2>
-        <p class="studio-lede">We start with what we can observe: the faces of a crystal, the way resin sets, the proportions that emerge as we draw.</p>
-        <p>We bring those observations into handmade bowls, pyramids, and drawings. In that process, the patterns we encounter often mirror something we recognize in our spiritual lives. Sound gives us another way to spend time with that connection.</p>
-      </div>
+    <section class="collection section shell" id="collection" aria-labelledby="collection-title">
+      <header class="section-head"><div><h2 id="collection-title">The collection</h2></div><div class="collection-intro"><p>See each listing on eBay for current availability.</p><a class="collection-store-link" href="https://www.ebay.com/sch/i.html?_ssn=crystalline_ascenscion" target="_blank" rel="noopener noreferrer">View the complete eBay collection</a></div></header>
+      <div class="collection-groups" data-listing-grid></div>
+      <noscript><p class="collection-noscript">Enable JavaScript to view the complete collection, or visit Crystalline Ascenscion on eBay.</p></noscript>
     </section>
     <section class="foxroar-apps section shell" id="foxroar-apps" aria-labelledby="foxroar-apps-title">
       <header class="foxroar-apps-head">
-        <p class="eyebrow">Digital explorations</p>
+        <p class="eyebrow">The digital observatory</p>
         <h2 id="foxroar-apps-title">FOXROAR Apps</h2>
-        <p>Explore creative tools and discover hidden gems beyond the physical studio.</p>
+        <p>Enter a different world of creation, discovery and reflection.</p>
       </header>
       <div class="foxroar-apps-grid">
         <article class="foxroar-app-card forma-app">
@@ -102,11 +114,7 @@
           <p>Explore a calculated natal chart and reflect on strengths, shadow, and integration through the Alchemical Compass.</p>
         </article>
       </div>
-    </section>
-    <section class="collection section shell" id="collection" aria-labelledby="collection-title">
-      <header class="section-head"><div><p class="eyebrow"><span></span> Selected works</p><h2 id="collection-title">The collection</h2></div><div class="collection-intro"><p>Browse crystals and minerals, handmade orgonite, and original geometry. See each listing on eBay for current availability.</p><a class="collection-store-link" href="https://www.ebay.com/sch/i.html?_ssn=crystalline_ascenscion" target="_blank" rel="noopener noreferrer">View the complete eBay collection</a></div></header>
-      <div class="collection-groups" data-listing-grid></div>
-      <noscript><p class="collection-noscript">Enable JavaScript to view the complete collection, or visit Crystalline Ascenscion on eBay.</p></noscript>
+      <a class="app-observatory-all" href="https://foxroar-launchpad.maplevanilla5.chatgpt.site/" target="_blank" rel="noopener noreferrer">Visit the FOXROAR Launchpad</a>
     </section>
     <div class="ritual-divider shell" aria-hidden="true"><span></span></div>
     <section class="sacred-geometry section shell" id="sacred-geometry" aria-labelledby="sacred-geometry-title">

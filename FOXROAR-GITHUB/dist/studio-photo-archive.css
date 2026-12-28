@@ -101,3 +101,6 @@
   .orgonite .gallery-heroes .featured-bowl-photo,.orgonite .gallery-heroes .featured-pyramid-photo{height:clamp(130px,44vw,290px)}
   .orgonite .pyramid-studies-grid{grid-auto-columns:min(82%,310px)}
 }
+
+/* Standalone commission invitation remains centered at every viewport. */
+.orgonite .forms-grid>.commission-card{grid-column:1/-1;justify-self:center;width:min(100%,600px);text-align:center}

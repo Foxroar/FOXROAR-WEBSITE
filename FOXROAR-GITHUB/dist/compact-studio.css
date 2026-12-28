@@ -291,3 +291,53 @@ body { font-size:1rem; line-height:1.45; }
   .collection .section-head > div:first-child,.collection .collection-intro { justify-items:center;text-align:center; }
   .collection .collection-intro p { text-align:center; }
 }
+
+
+/* Digital Observatory: the existing emblems become luminous, distinct instruments. */
+.foxroar-apps {
+  border-color:#dab675a0;
+  background:radial-gradient(ellipse at 50% -5%,#4a537680,transparent 66%),
+    radial-gradient(ellipse at 15% 50%,#5038783d,transparent 45%),
+    radial-gradient(ellipse at 87% 70%,#1e6b5a39,transparent 50%),#080e1d;
+  box-shadow:0 0 34px #8b79b026,0 10px 32px #0008,inset 0 0 30px #e4c5840b;
+}
+.foxroar-apps-head { margin-bottom:18px; }
+.foxroar-apps-head h2 { color:#ffe5ae; font-size:clamp(1.8rem,3.25vw,2.7rem); text-shadow:0 0 18px #edc87a45; }
+.foxroar-apps-head p:not(.eyebrow) { color:#ddd9d2; }
+.foxroar-apps-grid .forma-app { --medallion:#b99af4; --medallion-halo:#513c785e; }
+.foxroar-apps-grid .locals-app { --medallion:#7fdfc2; --medallion-halo:#225f546e; }
+.foxroar-apps-grid .celestial-app { --medallion:#f2cb7d; --medallion-halo:#75532963; }
+.foxroar-apps-grid .foxroar-app-card {
+  border:1px solid color-mix(in srgb,var(--medallion) 58%,#151929);
+  background:radial-gradient(ellipse at 50% 26%,var(--medallion-halo),transparent 67%),
+    linear-gradient(155deg,#151a2c,#070c15);
+  box-shadow:inset 0 1px #ffffff15,0 4px 16px #0005;
+  padding:clamp(16px,2.5vw,26px) clamp(10px,1.5vw,18px) 20px;
+}
+.foxroar-apps-grid .foxroar-app-card .app-emblem {
+  width:clamp(124px,13vw,158px);height:clamp(124px,13vw,158px);margin-bottom:14px;
+  background:radial-gradient(circle,var(--medallion-halo),#080c18 72%);
+  border:1px solid color-mix(in srgb,var(--medallion) 70%,#252235);
+  box-shadow:0 0 21px color-mix(in srgb,var(--medallion) 32%,transparent),inset 0 0 0 5px #0b0e18;
+}
+.foxroar-apps-grid .foxroar-app-card .app-emblem img {
+  width:86%;height:86%;object-fit:contain;
+  filter:drop-shadow(0 0 8px color-mix(in srgb,var(--medallion) 42%,transparent));
+}
+.foxroar-apps-grid .locals-app .app-emblem svg { width:83%;height:83%; }
+.foxroar-apps-grid .foxroar-app-card .app-kicker { color:var(--medallion); margin-bottom:7px; }
+.foxroar-apps-grid .foxroar-app-card h3 { color:#fff0d4;font-size:clamp(1.35rem,2.25vw,1.9rem);line-height:1.1; }
+.foxroar-apps-grid .foxroar-app-card p:not(.app-kicker) { color:#e2dedb; }
+.foxroar-apps-grid .foxroar-app-card .app-entry:focus-visible .app-emblem,
+.foxroar-apps-grid .foxroar-app-card .app-entry:active .app-emblem {
+  box-shadow:0 0 28px color-mix(in srgb,var(--medallion) 68%,transparent),inset 0 0 0 5px #0b0e18;
+}
+@media(hover:hover) {
+  .foxroar-apps-grid .foxroar-app-card .app-entry:hover .app-emblem {
+    box-shadow:0 0 27px color-mix(in srgb,var(--medallion) 53%,transparent),inset 0 0 0 5px #0b0e18;
+  }
+}
+@media(max-width:650px) {
+  .foxroar-apps-grid .foxroar-app-card .app-emblem { width:140px;height:140px; }
+  .foxroar-apps-grid .foxroar-app-card h3 { font-size:1.65rem; }
+}

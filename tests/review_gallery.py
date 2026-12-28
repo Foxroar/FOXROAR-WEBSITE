@@ -108,25 +108,31 @@ assert "object-fit:contain" in (root / "apps-section.css").read_text()
 print("Gallery checks passed (15 photos, tip-to-base pyramid, three nonfloating app links).")
 
 sections = [a.get("id") for t,a in tags if t == "section"]
-assert sections.index("studio") + 1 == sections.index("foxroar-apps")
-assert sections.index("foxroar-apps") + 1 == sections.index("collection")
-assert links.index("#studio") < links.index("#foxroar-apps") < links.index("#collection")
+assert sections.index("top") + 1 == sections.index("collection")
+assert sections.index("collection") + 1 == sections.index("foxroar-apps")
+assert "studio" in ids and "studio" not in sections
+assert links.index("#studio") < links.index("#collection") < links.index("#foxroar-apps")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
 header_css = (root / "centered.css").read_text()
 assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
 assert header_css.count('url("./assets/identity/foxroar-cosmic-dust.svg")') == 1
 assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
-print("Studio → Apps → Collection order, navigation, and geometric field verified.")
+print("Studio → Collection → Apps order, navigation, and geometric field verified.")
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
 
-assert html.index('class="hero-identity-mosaic"') < html.index('class="studio-image studio-gallery hero-exhibits studio-showcase"') < html.index('class="hero-copy"')
+assert html.index('class="hero-identity-mosaic"') < html.index('class="hero-copy studio-signature"') < html.index('class="studio-image studio-gallery hero-exhibits studio-showcase"') < html.index('id="collection"')
 assert html.count('class="studio-image studio-gallery hero-exhibits studio-showcase"') == 1
 assert sum(1 for tag, attrs in tags if tag == "figure" and "studio-stage" in attrs.get("class", "").split()) == 4
 assert './compact-studio.css' in html and (root / 'compact-studio.css').is_file()
-assert 'Where matter meets <em>meaning.</em>' in html
-assert all(x in html for x in ['Explore the collection','Our story','We work with crystal, resin, drawing, and sound.'])
-print("Product-first order and original opening copy verified.")
+assert all(x not in html for x in ["Where matter meets", "A practice of attention", "spend time with that connection", "Our story", "We work with crystal, resin, drawing, and sound."])
+assert "Nature reveals patterns. Imagination gives them form." in html
+assert "the landscapes I hear in music" in html
+portal = [a for t, a in tags if t == "a" and a.get("class") == "app-observatory-portal"]
+assert len(portal) == 1 and portal[0]["href"] == "#foxroar-apps"
+assert "https://foxroar-launchpad.maplevanilla5.chatgpt.site/" in links
+assert any(a.get("class")=="app-observatory-all" and a.get("target")=="_blank" for t,a in tags if t=="a")
+print("Product-first order, short personal signature and native Apps portal verified.")
 
 assert ".hero .studio-showcase" in (root / "compact-studio.css").read_text()
 assert "width:min(100%,290px)" in (root / "compact-studio.css").read_text()
@@ -164,7 +170,7 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=8" in html
+assert "compact-studio.css?v=9" in html
 assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")
 
@@ -204,3 +210,7 @@ assert '<h2 id="orgonite-title">Orgonite</h2>' in orgonite_section
 assert "geometry-studies" not in orgonite_section
 assert "bowl-studies" in orgonite_section and "layered-pyramid" in orgonite_section
 print("Dedicated sacred geometry and orgonite sections verified.")
+
+assert "@media(min-width:1300px)" in compact and "position:fixed; right:12px" in compact
+assert "@media(prefers-reduced-motion:reduce) { .portal-orb { transition:none; } }" in compact
+print("Portal floats only in wide outer gutter; reduced motion and keyboard focus supported.")

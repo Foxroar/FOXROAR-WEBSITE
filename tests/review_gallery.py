@@ -120,19 +120,22 @@ print("Studio → Apps → Collection order, navigation, and geometric field ver
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
 
-assert html.index('class="hero-identity-mosaic"') < html.index('class="hero-exhibits"') < html.index('class="hero-copy"')
+assert html.index('class="hero-identity-mosaic"') < html.index('class="studio-image studio-gallery hero-exhibits studio-showcase"') < html.index('class="hero-copy"')
+assert html.count('class="studio-image studio-gallery hero-exhibits studio-showcase"') == 1
+assert sum(1 for tag, attrs in tags if tag == "figure" and "studio-stage" in attrs.get("class", "").split()) == 4
 assert './compact-studio.css' in html and (root / 'compact-studio.css').is_file()
 assert 'Where matter meets <em>meaning.</em>' in html
 assert all(x in html for x in ['Explore the collection','Our story','We work with crystal, resin, drawing, and sound.'])
 print("Product-first order and original opening copy verified.")
 
-assert "margin-block-start:clamp(56px,6vw,82px)" in (root / "compact-studio.css").read_text()
+assert ".hero .studio-showcase" in (root / "compact-studio.css").read_text()
+assert "width:min(100%,290px)" in (root / "compact-studio.css").read_text()
 print("Dedicated responsive spacing below the emblem verified.")
 
 
 # Direct shopping is limited to exact catalog photo IDs; unlisted artwork stays a study.
 static_photo_links = [a for tag, a in tags if tag == "a" and "listing-photo-link" in a.get("class", "").split()]
-assert len(static_photo_links) == 2
+assert len(static_photo_links) == 1
 for a in static_photo_links:
     assert a["href"] == "https://www.ebay.com/itm/365027059448"
     assert not a.get("target") and a.get("aria-label", "").startswith("View ")
@@ -140,9 +143,9 @@ for a in static_photo_links:
 assert script.count("imageLink.href = url;") == 1
 assert "imageLink.target" not in script and "imageLink.append(image, badge)" in script
 for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(.*?)</a>', html, re.S):
-    assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' in inner
-assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 2
-print("Two exact static product photo links and six native collection product routes verified.")
+    assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' not in inner
+assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 1
+print("One exact showcase photo link without badge and six native collection product routes verified.")
 assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()
 
 
@@ -161,5 +164,6 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=5" in html
+assert "compact-studio.css?v=6" in html
+assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")

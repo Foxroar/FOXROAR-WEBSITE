@@ -108,9 +108,10 @@ assert "object-fit:contain" in (root / "apps-section.css").read_text()
 print("Gallery checks passed (15 photos, tip-to-base pyramid, three nonfloating app links).")
 
 sections = [a.get("id") for t,a in tags if t == "section"]
-assert sections.index("top") + 1 == sections.index("collection")
+assert sections.index("top") + 1 == sections.index("foxroar-apps")
+assert sections.index("foxroar-apps") + 1 == sections.index("collection")
 assert sections.index("collection") + 1 == sections.index("orgonite")
-assert sections.index("orgonite") < sections.index("bowl-studies") < sections.index("sacred-geometry") < sections.index("foxroar-apps")
+assert sections.index("orgonite") < sections.index("bowl-studies") < sections.index("sacred-geometry") < sections.index("motion")
 assert "studio" in ids and "studio" not in sections
 assert links.index("#studio") < links.index("#collection") < links.index("#foxroar-apps")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
@@ -118,7 +119,7 @@ header_css = (root / "centered.css").read_text()
 assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
 assert header_css.count('url("./assets/identity/foxroar-cosmic-dust.svg")') == 1
 assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
-print("Studio → Collection → Orgonite → Sacred Geometry → Apps order, navigation, and geometric field verified.")
+print("Studio → Apps spheres → Collection → Orgonite → Sacred Geometry order, navigation, and geometric field verified.")
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
 
@@ -130,10 +131,12 @@ assert all(x not in html for x in ["Where matter meets", "A practice of attentio
 assert "Nature reveals patterns. Imagination gives them form." in html
 assert "the landscapes I hear in music" in html
 portal = [a for t, a in tags if t == "a" and a.get("class") == "app-observatory-portal"]
-assert len(portal) == 1 and portal[0]["href"] == "#foxroar-apps"
+assert len(portal) == 0
+assert html.index('class="hero-copy studio-signature"') < html.index('id="foxroar-apps"') < html.index('class="studio-image studio-gallery hero-exhibits studio-showcase"')
+assert html.count('id="foxroar-apps"') == 1
 assert "https://foxroar-launchpad.maplevanilla5.chatgpt.site/" in links
 assert any(a.get("class")=="app-observatory-all" and a.get("target")=="_blank" for t,a in tags if t=="a")
-print("Product-first order, short personal signature and native Apps portal verified.")
+print("Product-first order, short personal signature and native Apps sphere row verified.")
 
 assert ".hero .studio-showcase" in (root / "compact-studio.css").read_text()
 assert "width:min(100%,290px)" in (root / "compact-studio.css").read_text()
@@ -171,7 +174,7 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=10" in html
+assert "compact-studio.css?v=11" in html
 assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")
 
@@ -212,11 +215,11 @@ assert "geometry-studies" not in orgonite_section
 assert "bowl-studies" in orgonite_section and "layered-pyramid" in orgonite_section
 print("Dedicated sacred geometry and orgonite sections verified.")
 
-assert "@media(min-width:1300px)" in compact and "position:fixed; right:12px" in compact
-assert "@media(prefers-reduced-motion:reduce) { .portal-orb { transition:none; } }" in compact
-print("Portal floats only in wide outer gutter; reduced motion and keyboard focus supported.")
+assert ".app-observatory-portal" not in compact and "position:fixed; right:12px" not in compact
+assert ".hero .app-constellation .foxroar-apps-grid" in compact and "grid-template-columns:repeat(3,minmax(0,1fr))" in compact
+print("Floating orb removed; direct three-sphere layout and accessible native links preserved.")
 
 assert all(color in compact for color in ["#b99af4", "#7fdfc2", "#f2cb7d"])
-assert "width:clamp(124px,13vw,158px)" in compact
+assert "width:clamp(70px,14vw,132px)" in compact
 assert "app-entry:focus-visible .app-emblem" in compact and "app-entry:active .app-emblem" in compact
 print("Larger individually colored app medallions and native accessible links verified.")

@@ -21,14 +21,15 @@ id_values = [attrs["id"] for _, attrs in tags if "id" in attrs]
 assert len(id_values) == len(set(id_values)), "Duplicate IDs"
 ids = set(id_values)
 
-assert {"collection", "sound", "motion", "contact"} <= ids
+assert {"collection", "sound", "contact"} <= ids
+assert "motion" not in ids and "#motion" not in links
 assert {"#collection", "#sound"} <= set(links)
 assert any(url.startswith("https://www.ebay.com/") for url in links)
 assert "View on eBay" in script
 assert not any(tag == "form" or (tag == "input" and attrs.get("type") == "email") for tag, attrs in tags)
 assert "The studio list will open with The First Signal." in html
 assert "data-signup-form" not in script and "Notify me" not in html
-assert "Film in development" in html and "motion-play" not in html
+assert all(v not in html for v in ("Film in development", "motion-play", "motion-title", "Sacred Geometry in Motion format", "new drawing films", "A developing FOXROAR film series"))
 assert "assets/foxroar-work/sacred-geometry-triad.jpg" in html
 frames = [attrs for tag, attrs in tags if tag == "iframe" and attrs.get("id") == "mapping-light-realms-video"]
 assert len(frames) == 1
@@ -115,7 +116,7 @@ assert sections.index("top") + 1 == sections.index("foxroar-apps")
 assert sections.index("foxroar-apps") + 1 == sections.index("collection")
 assert sections.index("collection") + 1 == sections.index("sacred-geometry")
 assert sections.index("sacred-geometry") + 1 == sections.index("orgonite")
-assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("bowl-studies") < sections.index("motion")
+assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("bowl-studies") < sections.index("sound")
 assert "studio" in ids and "studio" not in sections
 assert links.index("#studio") < links.index("#collection") < links.index("#foxroar-apps")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
@@ -210,7 +211,7 @@ assert "See each listing on eBay for current availability." in html
 print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")
 
 geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]
-orgonite_section = html.split('id="orgonite"', 1)[1].split('id="motion"', 1)[0]
+orgonite_section = html.split('id="orgonite"', 1)[1].split('id="sound"', 1)[0]
 assert '<h2 id="sacred-geometry-title">Sacred Geometry</h2>' in geometry_section
 assert "geometry-studies" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
 assert "sacred-geometry-triad.jpg" in geometry_section
@@ -252,7 +253,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-641d4d0c.css" in html
+assert "studio-photo-archive-4207cc2a.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -260,13 +261,13 @@ print("21 curated new photographs, separate studio galleries, all local image pa
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-641d4d0c.css").read_text()
+photo_css = (root / "studio-photo-archive-4207cc2a.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-641d4d0c.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-4207cc2a.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -283,3 +284,8 @@ assert re.search(r'</section>\s*<section class="bowl-studies pyramid-carousel" i
 assert "grid-template-columns:repeat(2,minmax(0,1fr))" in photo_css and "object-fit:contain" in photo_css
 assert ".orgonite .pyramid-studies-grid" in photo_css and "grid-auto-columns:clamp(200px,43%,440px)" in photo_css
 print("Paired bowl and pyramid heroes; separate adjacent swipeable galleries retain all 24 bowl and 7 pyramid images.")
+
+assert any(tag=="article" and "commission-card" in attrs.get("class","").split() for tag,attrs in tags)
+assert ".orgonite .forms-grid>.commission-card{grid-column:1/-1;justify-self:center;width:min(100%,600px);text-align:center}" in photo_css
+assert "Commission inquiries" in orgonite_section and "03 / Audio" in html
+print("Commission card centered; deferred Motion concept removed without losing artwork or original audio.")

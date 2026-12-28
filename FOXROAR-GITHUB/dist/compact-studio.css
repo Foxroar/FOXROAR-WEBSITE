@@ -228,33 +228,7 @@ body { font-size:1rem; line-height:1.45; }
 .collection .collection-intro p { margin:0; }
 .collection .collection-store-link { margin:0; min-height:44px; display:inline-flex; align-items:center; }
 .collection-groups { margin-top:8px; }
-.app-observatory-portal {
-  display:inline-flex; align-items:center; gap:9px; justify-content:center;
-  padding:4px 10px; border:1px solid #c8a15a75; border-radius:999px;
-  background:linear-gradient(135deg,#1b1d30,#10131e 60%,#142929);
-  color:#f1d9a4; text-decoration:none; min-height:52px; max-width:100%;
-  box-shadow:0 5px 18px #0007,inset 0 0 18px #b5a0da1a;
-}
-.portal-orb { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:50%;
-  background:radial-gradient(circle at 50% 43%,#457a7866,#272239 45%,#0c111b 72%);
-  box-shadow:0 0 12px #9fd3d035; transition:filter .18s,box-shadow .18s; }
-.portal-orb svg { width:100%; height:100%; display:block; }
-.portal-label { font:600 1rem/1.2 var(--serif); white-space:nowrap; padding-inline-end:5px; }
-.app-observatory-portal:focus-visible,.app-observatory-all:focus-visible { outline:2px solid #efd7a4; outline-offset:4px; }
-.app-observatory-portal:hover .portal-orb,.app-observatory-portal:focus-visible .portal-orb,.app-observatory-portal:active .portal-orb {
-  filter:brightness(1.3);box-shadow:0 0 24px #a1d9cf75;
-}
-/* Only float in the guaranteed outer gutter. On narrow screens the portal remains inline. */
-@media(min-width:1300px) {
-  .app-observatory-portal {
-    position:fixed; right:12px; bottom:max(24px,env(safe-area-inset-bottom));
-    z-index:12; flex-direction:column; gap:4px; width:94px; padding:5px 4px 9px;
-    border-radius:48px; min-height:94px;
-  }
-  .portal-orb { width:72px; height:72px; }
-  .portal-label { padding:0; font-size:.875rem; }
-}
-@media(prefers-reduced-motion:reduce) { .portal-orb { transition:none; } }
+.app-observatory-all:focus-visible { outline:2px solid #efd7a4; outline-offset:4px; }
 .foxroar-apps {
   position:relative; isolation:isolate; text-align:center; border:1px solid #b18e5960;
   border-radius:18px; padding:clamp(20px,3vw,32px) clamp(10px,2vw,20px);
@@ -340,4 +314,51 @@ body { font-size:1rem; line-height:1.45; }
 @media(max-width:650px) {
   .foxroar-apps-grid .foxroar-app-card .app-emblem { width:140px;height:140px; }
   .foxroar-apps-grid .foxroar-app-card h3 { font-size:1.65rem; }
+}
+
+
+/* The three luminous spheres are the navigation: no floating button, cards or modal. */
+.hero .app-constellation {
+  width:min(100%,690px); grid-row:auto; margin:4px auto 8px; padding:8px 0;
+  box-shadow:none; background:none; border:0; border-radius:0; isolation:auto;
+  position:relative; text-align:center;
+}
+.hero .app-constellation .foxroar-apps-head { margin:0 auto 7px; }
+.hero .app-constellation .foxroar-apps-head h2 {
+  font-size:clamp(1.25rem,2.3vw,1.85rem); line-height:1.15; margin:0;
+  color:#f3d99f; background:none; -webkit-text-fill-color:currentColor;
+  text-shadow:0 0 16px #edc87a40;
+}
+.hero .app-constellation .foxroar-apps-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,2vw,20px);
+  align-items:start; width:min(100%,580px); margin:0 auto;
+}
+.hero .app-constellation .foxroar-apps-grid .foxroar-app-card {
+  grid-column:auto; width:100%; justify-self:stretch; border:0; box-shadow:none;
+  background:none; border-radius:0; padding:6px 2px; min-width:0;
+}
+.hero .app-constellation .app-entry { gap:4px; width:100%; }
+.hero .app-constellation .foxroar-app-card .app-emblem {
+  width:clamp(70px,14vw,132px); height:clamp(70px,14vw,132px); margin:0;
+}
+.hero .app-constellation .foxroar-app-card h3 {
+  font-family:var(--serif);font-size:clamp(1rem,2vw,1.35rem);font-weight:600;
+  line-height:1.14;margin:3px 0 0;text-wrap:balance;color:#fff1d4;overflow-wrap:anywhere;
+}
+.hero .app-constellation .locals-app .locals-wordmark {
+  font:inherit;letter-spacing:inherit;color:inherit;border:0;box-shadow:none;background:none;padding:0;
+  text-transform:uppercase;
+}
+.hero .app-constellation .locals-app .locals-edition { font-size:.75rem; margin:2px 0 0; }
+.hero .app-constellation .foxroar-app-card .app-kicker {
+  margin:4px 0 0; font:600 .8rem/1.2 var(--serif); color:var(--medallion);
+  letter-spacing:0; text-transform:none; order:2; text-wrap:balance;
+}
+.hero .app-constellation .foxroar-app-card > p { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0; }
+.hero .app-constellation .app-observatory-all { margin:3px 0 0; min-height:44px; padding:4px 12px; background:transparent; border:0; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:480px) {
+  .hero .app-constellation .foxroar-apps-grid { gap:4px; }
+  .hero .app-constellation .foxroar-app-card .app-emblem { width:clamp(68px,22vw,100px); height:clamp(68px,22vw,100px); }
+  .hero .app-constellation .foxroar-app-card .app-kicker { font-size:.8rem; }
+  .hero .app-constellation .foxroar-app-card h3 { font-size:1rem; }
 }

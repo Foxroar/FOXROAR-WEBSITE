@@ -17,7 +17,7 @@ const collectionGroups = [
     ['365617276351', 'Chlorite quartz pair'],
     ['365036724384', 'Prophecy stone']
   ]},
-  { title: 'Handmade orgonite', id: 'orgonite-collection', items: [
+  { title: 'Orgonite pyramids', id: 'orgonite-collection', items: [
     ['365425069431', 'Orgonite Giza pyramid'],
     ['365435602864', 'Amethyst & selenite pyramid'],
     ['365134084584', 'Himalayan-tipped pyramid']

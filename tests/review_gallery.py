@@ -144,3 +144,22 @@ for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(
 assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 2
 print("Two exact static product photo links and six native collection product routes verified.")
 assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()
+
+
+# The approved metallic artwork retains transparency and its natural wide aspect.
+logos = [a for t,a in tags if t == "img" and a.get("class") == "hero-studio-logo"]
+assert len(logos) == 1
+logo = logos[0]
+assert logo["src"] == "./assets/identity/foxroar-studios-lab-metallic-v1.webp"
+assert logo["alt"] == "FOXROAR Studios Lab"
+asset = (root / logo["src"]).read_bytes()
+assert asset[:4] == b"RIFF" and asset[8:16] == b"WEBPVP8X" and asset[20] & 16
+assert int.from_bytes(asset[24:27], "little") + 1 == int(logo["width"]) == 1200
+assert int.from_bytes(asset[27:30], "little") + 1 == int(logo["height"]) == 938
+assert any(t == "img" and a.get("src") == "./assets/identity/foxroar-studios-wordmark-v1.webp" for t,a in tags)
+assert "height: auto" in header_css and ".hero-studio-logo" in header_css
+compact = (root / "compact-studio.css").read_text()
+assert "width:min(100%,clamp(276px,32vw,420px))" in compact
+assert "width:min(100%,320px)" in compact
+assert "compact-studio.css?v=5" in html
+print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")

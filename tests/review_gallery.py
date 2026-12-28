@@ -264,7 +264,10 @@ assert (root / "studio-photo-archive-d927a2c4.css").read_bytes() == (root / "stu
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
 assert orgonite_section.index('class="featured-bowl"') < orgonite_section.index('id="bowl-studies"')
-assert "Swipe to explore · Tap to enlarge" in orgonite_section
+assert "Swipe to explore · Tap to enlarge" not in orgonite_section
+assert "Vessel studies" not in orgonite_section and "Original FOXROAR vessels" not in orgonite_section
+assert any(tag=="section" and attrs.get("id")=="bowl-studies" and attrs.get("aria-label")=="Orgonite vessel photographs" for tag,attrs in tags)
+assert orgonite_section.split('class="featured-bowl"', 1)[1].split('class="bowl-studies-grid"', 1)[0].count("<p>")==0
 assert "Signature form</p>" not in orgonite_section and "The central expression of the collection" not in orgonite_section
 assert "black-gold-center.jpg" in orgonite_section and "orgonite-bowl-emerald.jpg" in orgonite_section and "orgonite-bowl-sunlit.jpg" in orgonite_section
 print("Featured bowl and unified carousel with all previously shown photos verified.")

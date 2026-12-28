@@ -182,7 +182,7 @@ print("Approved transparent metallic crest, original wordmark and responsive pro
 group_text = script.split("const collectionGroups = [", 1)[1].split("function renderListings", 1)[0]
 groups = re.findall(r"title: '([^']+)', id: '([^']+)', items: \[(.*?)\]\}", group_text, re.S)
 assert [(title, ident) for title, ident, _ in groups] == [
-    ("Crystals & minerals", "crystals"), ("Handmade orgonite", "orgonite-collection"),
+    ("Crystals & minerals", "crystals"), ("Orgonite pyramids", "orgonite-collection"),
     ("Original artwork", "original-artwork")]
 catalog = dict(re.findall(r'\["(\d+)", "([^"]+)"\]', listings))
 all_ids = []
@@ -191,7 +191,7 @@ for (title, _, items), expected in zip(groups, (12, 3, 1)):
     assert len(ids_in_group) == expected
     for item_id in ids_in_group:
         assert item_id in catalog and (root / "assets/listings" / (item_id + ".webp")).is_file()
-        if title == "Handmade orgonite":
+        if title == "Orgonite pyramids":
             assert "pyramid" in catalog[item_id].lower()
         elif title == "Original artwork":
             assert "painting" in catalog[item_id].lower()
@@ -228,13 +228,19 @@ print("Larger individually colored app medallions and native accessible links ve
 recent_geometry = html.split('id="recent-geometry"', 1)[1].split('</section>', 1)[0]
 recent_orgonite = html.split('id="recent-orgonite"', 1)[1].split('</section>', 1)[0]
 assert len(re.findall(r'class="studio-photo"', recent_geometry)) == 8
-assert len(re.findall(r'class="studio-photo"', recent_orgonite)) == 13
+assert len(re.findall(r'class="studio-photo"', recent_orgonite)) == 7
+pyramid = html.split('id="layered-pyramid"', 1)[1].split("</section>", 1)[0]
+assert len(re.findall(r'class="studio-photo"', pyramid)) == 6
+assert "pyramid-original-photo" in pyramid and "orgonite-pyramid-copper.jpg" in pyramid
+assert "pyramid-" not in recent_orgonite
+assert html.count('class="bowl-more"') == 4
+assert sections.index("orgonite") < sections.index("layered-pyramid") < sections.index("sacred-geometry")
 new_photos = [a for t,a in tags if t=="a" and a.get("class")=="studio-photo"]
 assert len(new_photos)==21 and len({a["href"] for a in new_photos})==21
 assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.get("aria-label") and a.get("target")=="_blank" for a in new_photos)
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive.css?v=1" in html
+assert "studio-photo-archive.css?v=2" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")

@@ -201,3 +201,10 @@ body { font-size:1rem; line-height:1.45; }
   .collection-group .collection-card { padding:4px; }
   .collection-group .collection-card h4 { font-size:.9375rem; }
 }
+
+/* These are two distinct practices, not one resin gallery. */
+.sacred-geometry {
+  border-top:1px solid var(--material-edge);
+  background:radial-gradient(ellipse at 50% 0%,#171c2c,#0a0c12 70%);
+}
+.sacred-geometry .geometry-studies { width:min(100%,690px); margin-inline:auto; }

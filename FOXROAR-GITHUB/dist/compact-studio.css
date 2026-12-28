@@ -166,3 +166,38 @@ body { font-size:1rem; line-height:1.45; }
   .studio-showcase .studio-stage figcaption span { font-size:.875rem; }
   .centered-header nav { gap:0 8px; }
 }
+
+/* Three compact specimens per row, with quiet collection category dividers. */
+.collection-groups { width:min(100%,690px); margin:20px auto 0; display:grid; gap:22px; }
+.collection-group { min-width:0; }
+.collection-group > h3 {
+  font:600 clamp(1.125rem,2vw,1.4rem)/1.25 var(--serif);
+  color:#e4c584; margin:0 0 9px; padding-bottom:6px;
+  border-bottom:1px solid #c8a15a55;
+}
+.collection-group .collection-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px; margin:0; border:0; background:none; align-items:stretch;
+}
+.collection-group .collection-card { min-width:0; padding:5px; border:1px solid var(--material-edge); }
+.collection-group .card-image {
+  width:100%; height:auto; aspect-ratio:1; margin:0 0 5px; clip-path:none;
+  border:1px solid #c8a15a30; background:#0a0c10;
+}
+.collection-group .card-image img { object-fit:contain; filter:none; }
+.collection-group .collection-card h4 {
+  font:600 1rem/1.15 var(--serif); color:#e4ded3;
+  margin:3px 0 4px; overflow-wrap:anywhere;
+}
+.collection-group .card-status {
+  display:flex; align-items:center; margin-top:auto; padding:3px 0;
+  min-height:44px; font-size:.875rem; line-height:1.15;
+  letter-spacing:0; text-transform:none; border:0;
+}
+.collection-group .card-status:focus-visible { outline:2px solid #efd7a4; }
+@media(max-width:480px) {
+  .collection-groups { gap:17px; }
+  .collection-group .collection-grid { gap:4px; }
+  .collection-group .collection-card { padding:4px; }
+  .collection-group .collection-card h4 { font-size:.9375rem; }
+}

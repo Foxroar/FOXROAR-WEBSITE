@@ -88,3 +88,8 @@
 
 /* Decorative gallery frame must never intercept taps on a product image. */
 .studio-gallery::after { pointer-events:none; }
+
+/* Desktop-only crest enlargement; touch layouts retain the exact approved sizing. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  .hero-identity-mosaic { width:min(100%,clamp(420px,39vw,560px)); }
+}

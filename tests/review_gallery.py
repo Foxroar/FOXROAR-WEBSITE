@@ -161,5 +161,7 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=5" in html
+assert "@media (min-width:1024px) and (hover:hover) and (pointer:fine)" in compact
+assert "width:min(100%,clamp(420px,39vw,560px))" in compact
+assert "compact-studio.css?v=6" in html
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")

@@ -16,3 +16,48 @@
 .geometry-recent-grid .recent-study-images[data-photo-count="2"]{grid-template-columns:1fr}
 .geometry-recent-grid .recent-study-images[data-photo-count="2"] .studio-photo:not(:first-child){aspect-ratio:4/3}
 @media(max-width:480px){.recent-study-grid{gap:7px}.recent-study{padding:6px}.recent-study h4{font-size:1.05rem}.recent-study-images{gap:4px}.studio-photo-heading{padding-top:14px}.recent-study-images:not([data-photo-count="1"]) .studio-photo:not(:first-child){min-height:44px}}
+
+/* Compact vessel studies; preserve each original photograph and its enlargement. */
+.orgonite .forms-grid .form-card.form-featured {
+  min-height:0; grid-template-columns:minmax(0,1fr);
+}
+.orgonite .forms-grid .form-featured .form-media {
+  grid-column:1; grid-row:1; min-height:0; width:min(100%,500px); margin:12px auto 0; border:0;
+}
+.orgonite .forms-grid .form-featured .form-media figure {min-height:0}
+.orgonite .forms-grid .form-featured .form-media img {
+  height:clamp(110px,17vw,160px); min-height:0; object-fit:contain; transform:none;
+}
+.orgonite .forms-grid .form-featured .form-media figure::after {display:none}
+.orgonite .forms-grid .form-featured .form-media figcaption {
+  position:static;text-align:center;padding:4px;font-size:.9rem;
+}
+.orgonite .forms-grid .form-featured .form-content {grid-column:1;grid-row:2;padding:10px 16px;min-height:0}
+.orgonite .forms-grid .form-featured .form-content small {margin-top:5px}
+.orgonite .bowl-studies {padding:12px; grid-row:3}
+.orgonite .bowl-studies-head {margin-bottom:10px}
+.orgonite .bowl-studies-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.orgonite .bowl-study {padding:8px}
+.orgonite .bowl-study h5 {font-size:1.05rem;line-height:1.2}
+.orgonite .bowl-study p {font-size:.9rem;min-height:0;margin-bottom:8px}
+.orgonite .bowl-study-images {display:block}
+.orgonite .bowl-study-main {width:100%;aspect-ratio:4/3;max-height:150px}
+.bowl-more {margin-top:5px;color:#e9d6af;font-size:.9rem}
+.bowl-more summary {cursor:pointer;min-height:44px;display:flex;align-items:center;gap:5px;list-style:none}
+.bowl-more summary::before {content:"+";color:#e9d6af}
+.bowl-more[open] summary::before {content:"−"}
+.bowl-more summary:focus-visible {outline:2px solid #e9cd96;outline-offset:2px}
+.bowl-more-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.bowl-more-grid .bowl-study-photo {min-height:44px}
+#recent-orgonite {margin-top:14px}
+#recent-orgonite .studio-photo:first-child {max-height:135px}
+#recent-orgonite .studio-photo:not(:first-child) {max-height:75px}
+#layered-pyramid {scroll-margin-top:140px}
+.pyramid-study-grid {width:min(100%,850px);margin:16px auto 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pyramid-study-grid .studio-photo:first-child {aspect-ratio:4/5;max-height:220px}
+.pyramid-study-grid .studio-photo:not(:first-child) {min-height:44px}
+.pyramid-original .studio-photo {grid-column:1/-1}
+@media(max-width:700px){
+ .orgonite .bowl-studies-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pyramid-study-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

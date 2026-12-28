@@ -110,7 +110,7 @@ print("Gallery checks passed (15 photos, tip-to-base pyramid, three nonfloating 
 sections = [a.get("id") for t,a in tags if t == "section"]
 assert sections.index("top") + 1 == sections.index("collection")
 assert sections.index("collection") + 1 == sections.index("orgonite")
-assert sections.index("orgonite") < sections.index("bowl-studies") < sections.index("foxroar-apps")
+assert sections.index("orgonite") < sections.index("bowl-studies") < sections.index("sacred-geometry") < sections.index("foxroar-apps")
 assert "studio" in ids and "studio" not in sections
 assert links.index("#studio") < links.index("#collection") < links.index("#foxroar-apps")
 assert (root / "assets/identity/foxroar-geometric-field.svg").is_file()
@@ -118,7 +118,7 @@ header_css = (root / "centered.css").read_text()
 assert header_css.count('url("./assets/identity/foxroar-geometric-field.svg")') == 2
 assert header_css.count('url("./assets/identity/foxroar-cosmic-dust.svg")') == 1
 assert (root / 'assets/identity/foxroar-cosmic-dust.svg').is_file()
-print("Studio → Collection → Orgonite → Apps order, navigation, and geometric field verified.")
+print("Studio → Collection → Orgonite → Sacred Geometry → Apps order, navigation, and geometric field verified.")
 
 assert "opacity:.20" in header_css and "opacity:.52" in header_css
 
@@ -171,7 +171,7 @@ assert "height: auto" in header_css and ".hero-studio-logo" in header_css
 compact = (root / "compact-studio.css").read_text()
 assert "width:min(100%,clamp(276px,32vw,420px))" in compact
 assert "width:min(100%,320px)" in compact
-assert "compact-studio.css?v=9" in html
+assert "compact-studio.css?v=10" in html
 assert '.listing-photo-link[href="https://www.ebay.com/itm/365027059448"] .listing-photo-badge { display:none; }' in compact
 print("Approved transparent metallic crest, original wordmark and responsive proportions verified.")
 
@@ -203,7 +203,7 @@ assert "See each listing on eBay for current availability." in html
 print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")
 
 geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]
-orgonite_section = html.split('id="orgonite"', 1)[1].split('id="foxroar-apps"', 1)[0]
+orgonite_section = html.split('id="orgonite"', 1)[1].split('id="sacred-geometry"', 1)[0]
 assert '<h2 id="sacred-geometry-title">Sacred Geometry</h2>' in geometry_section
 assert "geometry-studies" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
 assert "sacred-geometry-triad.jpg" in geometry_section
@@ -215,3 +215,8 @@ print("Dedicated sacred geometry and orgonite sections verified.")
 assert "@media(min-width:1300px)" in compact and "position:fixed; right:12px" in compact
 assert "@media(prefers-reduced-motion:reduce) { .portal-orb { transition:none; } }" in compact
 print("Portal floats only in wide outer gutter; reduced motion and keyboard focus supported.")
+
+assert all(color in compact for color in ["#b99af4", "#7fdfc2", "#f2cb7d"])
+assert "width:clamp(124px,13vw,158px)" in compact
+assert "app-entry:focus-visible .app-emblem" in compact and "app-entry:active .app-emblem" in compact
+print("Larger individually colored app medallions and native accessible links verified.")

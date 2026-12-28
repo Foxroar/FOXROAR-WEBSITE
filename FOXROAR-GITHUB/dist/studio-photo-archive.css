@@ -69,3 +69,21 @@
  .orgonite .bowl-study-main {height:clamp(175px,54vw,230px)}
  .pyramid-study-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Art-led exhibition: one generous hero and a unified photo ribbon. */
+.orgonite .orgonite-heading{display:grid;justify-items:center;text-align:center;margin-bottom:8px;gap:0}
+.orgonite .orgonite-heading>div{justify-items:center;text-align:center}
+.orgonite .orgonite-heading h2{margin:0}
+.orgonite .forms-grid .form-card.form-featured{display:block;padding:0;min-height:0}
+.orgonite .featured-bowl{margin:0 auto;padding:14px 10px 4px;width:min(100%,600px)}
+.orgonite .featured-bowl-photo{display:block;margin:0 auto;width:100%;height:clamp(280px,43vw,410px);aspect-ratio:auto;border:0;background:transparent;overflow:visible}
+.orgonite .featured-bowl-photo img{width:100%;height:100%;object-fit:contain;filter:none;transform:none}
+.orgonite .bowl-studies{padding:6px 12px 12px;border-top:0;background:none}
+.orgonite .bowl-studies-head{margin:0 auto 4px}
+.orgonite .bowl-gallery-label{margin:0;font:500 .95rem/1.3 var(--serif);color:#e9d6af;text-align:center}
+.orgonite .bowl-study{padding:8px}
+.orgonite .bowl-study h5{margin:2px 0 6px}
+.orgonite .bowl-study .bowl-detail-note{font-size:.9rem;min-height:0;margin:0 0 8px}
+.orgonite .bowl-more summary{margin:0;min-height:44px}
+.orgonite .bowl-studies-grid{grid-auto-columns:clamp(200px,40%,285px);gap:10px}
+@media(max-width:700px){.orgonite .featured-bowl{padding:6px 5px 2px}.orgonite .featured-bowl-photo{height:clamp(245px,71vw,350px)}.orgonite .bowl-studies{padding:4px 6px 8px}.orgonite .bowl-studies-grid{grid-auto-columns:min(82%,310px)}}

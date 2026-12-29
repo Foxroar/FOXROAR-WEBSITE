@@ -264,7 +264,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-a330cea9.css" in html
+assert "studio-photo-archive-62515b44.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -272,35 +272,47 @@ print("20 displayed curated photographs, separate studio galleries, all local im
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-a330cea9.css").read_text()
+photo_css = (root / "studio-photo-archive-62515b44.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-a330cea9.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-62515b44.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
-assert orgonite_section.index('class="featured-bowl"') < orgonite_section.index('id="bowl-studies"')
+assert orgonite_section.index('id="bowl-studies"') < orgonite_section.index('class="featured-bowl"')
 assert "Swipe to explore · Tap to enlarge" not in orgonite_section
 assert "Vessel studies" not in orgonite_section and "Original FOXROAR vessels" not in orgonite_section
 assert any(tag=="section" and attrs.get("id")=="bowl-studies" and attrs.get("aria-label")=="Orgonite vessel photographs" for tag,attrs in tags)
 assert orgonite_section.split('class="featured-bowl"', 1)[1].split('class="bowl-studies-grid"', 1)[0].count("<p>")==0
 assert "Signature form</p>" not in orgonite_section and "The central expression of the collection" not in orgonite_section
 assert "black-gold-center.jpg" in orgonite_section and "orgonite-bowl-emerald.jpg" in orgonite_section and "orgonite-bowl-sunlit.jpg" in orgonite_section
-assert orgonite_section.index('class="gallery-heroes"') < orgonite_section.index('class="featured-bowl"') < orgonite_section.index('class="featured-pyramid"') < orgonite_section.index('id="bowl-studies"') < orgonite_section.index('id="layered-pyramid"') < orgonite_section.index('<h3>Custom pieces</h3>')
-assert re.search(r'</figure>\s*</div>\s*<section class="bowl-studies" id="bowl-studies"',orgonite_section)
-assert re.search(r'</section>\s*<section class="bowl-studies pyramid-carousel" id="layered-pyramid"',orgonite_section)
+assert 'class="gallery-heroes"' not in orgonite_section
+assert orgonite_section.index('id="bowl-studies"') < orgonite_section.index('class="featured-bowl"') < orgonite_section.index('class="bowl-studies-grid"') < orgonite_section.index('id="layered-pyramid"') < orgonite_section.index('class="featured-pyramid"') < orgonite_section.index('class="bowl-studies-grid pyramid-studies-grid"') < orgonite_section.index('<h3>Custom pieces</h3>')
+assert 'featured-pyramid' not in recent_orgonite
+assert 'featured-bowl' not in pyramid
 assert "grid-template-columns:repeat(2,minmax(0,1fr))" in photo_css and "object-fit:contain" in photo_css
 assert ".orgonite .pyramid-studies-grid" in photo_css and "grid-auto-columns:clamp(200px,43%,440px)" in photo_css
-print("Paired bowl and pyramid heroes; separate adjacent swipeable galleries retain all 24 bowl and 7 pyramid images.")
+print("Each hero precedes its own swipeable gallery; all 24 bowl and 7 pyramid images retained.")
 
 assert any(tag=="article" and "commission-card" in attrs.get("class","").split() for tag,attrs in tags)
 assert ".orgonite .forms-grid>.commission-card{grid-column:1/-1;justify-self:center;width:min(100%,600px);text-align:center}" in photo_css
 assert "Commission inquiries" in orgonite_section and "Made to order with your colors, minerals and symbols." in orgonite_section
 assert all(v not in html for v in ("Original work archive coming next", "Made with you", "03 / Audio", "Enter the<br><em>sound field.", "audio-threshold-copy", "A developing FOXROAR film series"))
-assert '<h2 id="audio-entry-title" class="sound-work-title">Mapping <em>Light Realms</em></h2>' in html
+assert '<h2 id="audio-entry-title" class="sound-work-title">FOXROAR Chill Music</h2>' in html
+assert any(tag=="details" and a.get("class")=="listening-preview" and "open" not in a for tag,a in tags)
+assert len([a for tag,a in tags if tag=="iframe"]) == 1
+assert "autoplay=1" not in html
+assert "Mapping Light Realms · 30-second preview" in html
+tracks = [a for tag,a in tags if tag=="a" and a.get("aria-label","").startswith("Watch ") and a.get("aria-label","").endswith(" on YouTube")]
+assert len(tracks)==6
+assert {a["href"] for a in tracks} == {'https://www.youtube.com/watch?v=DTfC3k2PbUo', 'https://youtu.be/z6nA-XFkgKM?is=KjoTfQQJyN7H7y9C', 'https://youtu.be/DT6JBwRRFgs?is=P4bx2se88XM67XCO', 'https://youtu.be/RD9Kaplifz4?is=pmafb7eESZrvCR__', 'https://youtu.be/KSvSD4l5sNQ?is=WcXXJvjMsSLpc2lP', 'https://youtu.be/-NNrxM4w54E?is=-MhcfBwD4anjNYHy'}
+assert all(a.get("target")=="_blank" and "noopener" in a.get("rel","") for a in tracks)
+assert "https://www.youtube.com/@foxroarchillmusic5834" in links
+assert "aspect-ratio:3/4;max-height:470px" in photo_css
+assert ".listening-tracks" in photo_css
 assert ".sound#sound .sound-chamber-head{padding:12px 12px 9px" in photo_css and "justify-content:center;gap:8px 24px;min-height:0" in photo_css
 print("Commission card centered; deferred Motion concept removed without losing artwork or original audio.")
 

@@ -206,3 +206,10 @@ html{scroll-padding-top:72px}
 .studio-showcase .studio-stage figcaption span{font-size:clamp(.9rem,1.5vw,1.1rem)}
 .studio-showcase .studio-sale-link{min-height:25px}
 @media(max-width:760px){.hero .studio-showcase{width:100%}.studio-showcase .studio-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Music heading is the channel link. Contact remains usable when mailto is unsupported. */
+.sound#sound .music-channel-title{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:inherit;text-decoration:underline;text-decoration-color:#b9985a80;text-underline-offset:5px}
+.contact#contact .studio-contact-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:3px auto 0}
+.contact#contact .studio-contact-actions a,.contact#contact .studio-contact-actions button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;border:1px solid #b9985a80;background:#11141b;color:#efd7a4;font:600 .95rem/1.2 var(--serif);cursor:pointer}
+.contact#contact .studio-contact-feedback:empty{display:none}
+.contact#contact .studio-contact-actions a:focus-visible,.contact#contact .studio-contact-actions button:focus-visible,.sound#sound .music-channel-title:focus-visible{outline:2px solid #efd7a4;outline-offset:2px}

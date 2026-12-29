@@ -196,3 +196,13 @@ html{scroll-padding-top:72px}
 .listening-channel{position:relative;z-index:2;color:#efd7a4;display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:600 .9rem/1.2 var(--serif);text-decoration:underline;text-underline-offset:3px}
 .listening-tracks a:focus-visible,.listening-preview summary:focus-visible,.listening-channel:focus-visible{outline:2px solid #efd7a4;outline-offset:2px}
 @media(max-width:380px){.listening-tracks a{padding:4px 6px;gap:5px;font-size:.875rem}}
+
+/* Frame the digital collection and let the four original works fill the gallery. */
+.hero .app-constellation{width:min(100%,760px);margin:4px auto 8px;padding:clamp(12px,2vw,22px) clamp(8px,2vw,22px) 7px;border:1px solid #b9985a80;border-radius:2px;background:radial-gradient(ellipse at 50% 20%,#20253780,#0c111ad9 75%);box-shadow:inset 0 0 0 3px #b9985a0d,0 8px 24px #0004}
+.hero .studio-showcase{width:min(100%,1060px);max-width:none;margin:4px auto 0;padding:clamp(6px,1vw,12px)}
+.studio-showcase .studio-visual-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;gap:clamp(6px,1vw,12px)}
+.hero .studio-showcase .studio-stage img{aspect-ratio:4/5;object-fit:contain}
+.studio-showcase .studio-stage figcaption{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-height:44px}
+.studio-showcase .studio-stage figcaption span{font-size:clamp(.9rem,1.5vw,1.1rem)}
+.studio-showcase .studio-sale-link{min-height:25px}
+@media(max-width:760px){.hero .studio-showcase{width:100%}.studio-showcase .studio-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

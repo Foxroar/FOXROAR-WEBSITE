@@ -215,7 +215,8 @@ assert html.count("https://www.ebay.com/itm/364907875599")==2 and "Original artw
 assert "link.href = url;" in script and "imageLink.href = url;" in script
 assert "listing-photo-badge" not in script
 assert "grid-template-columns:repeat(3,minmax(0,1fr))" in compact
-assert "See each listing on eBay for current availability." in html
+assert "See each listing on eBay for current availability." not in html
+assert "View the complete eBay collection" not in html
 print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwork; three-column layout and listing links verified.")
 
 geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]

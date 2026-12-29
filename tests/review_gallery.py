@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 root = Path(__file__).resolve().parents[1] / "FOXROAR-GITHUB" / "dist"
 html = (root / "index.html").read_text(encoding="utf-8")
-script = (root / "script-fd45f800.js").read_text(encoding="utf-8")
+script = (root / "script-02328d47.js").read_text(encoding="utf-8")
 listings = (root / "listings.js").read_text(encoding="utf-8")
 
 class Page(HTMLParser):
@@ -97,7 +97,7 @@ assert "prefers-reduced-motion:reduce" in apps_css and "drop-shadow(0 0 18px var
 assert 'entry.classList.add("is-pressed")' in script
 assert 'setTimeout(() => entry.classList.remove("is-pressed"), 420)' in script
 # Native link is not prevented or delayed by glow.
-glow = script.split("// Immediate visual feedback", 1)[1]
+glow = script.split("// Immediate visual feedback", 1)[1].split("// Native anchor navigation",1)[0]
 assert "preventDefault" not in glow and "window.open" not in glow
 app_entries = [a for tag,a in tags if tag=="a" and a.get("id") in destinations]
 assert len(app_entries) == 3
@@ -155,19 +155,19 @@ assert "width:min(100%,290px)" in (root / "compact-studio.css").read_text()
 print("Dedicated responsive spacing below the emblem verified.")
 
 
-# Direct shopping is limited to exact catalog photo IDs; unlisted artwork stays a study.
-static_photo_links = [a for tag, a in tags if tag == "a" and "listing-photo-link" in a.get("class", "").split()]
-assert len(static_photo_links) == 1
-for a in static_photo_links:
-    assert a["href"] == "https://www.ebay.com/itm/365027059448"
-    assert not a.get("target") and a.get("aria-label", "").startswith("View ")
-    assert '365027059448' in listings
+# Four image shortcuts are native internal links; keep exact sale route separately.
+shortcuts = [a for tag,a in tags if tag=="a" and a.get("class")=="studio-gallery-shortcut"]
+assert {a["href"] for a in shortcuts} == {"#sacred-geometry","#collection","#bowl-studies","#layered-pyramid"}
+assert len(shortcuts)==4 and all(a.get("aria-label") and a["href"][1:] in ids for a in shortcuts)
+sale = [a for tag,a in tags if tag=="a" and a.get("class")=="studio-sale-link"]
+assert len(sale)==1 and sale[0]["href"]=="https://www.ebay.com/itm/365027059448"
+assert "365027059448" in listings and "listing-photo-badge" not in html
 assert script.count("imageLink.href = url;") == 1
 assert "imageLink.target" not in script and "imageLink.append(image)" in script
-for link, inner in re.findall(r'(<a class="[^"]*listing-photo-link[^"]*"[^>]*>)(.*?)</a>', html, re.S):
-    assert './assets/listings/365027059448.webp' in inner and 'listing-photo-badge' not in inner
-assert len(re.findall(r'<a class="[^"]*listing-photo-link[^"]*"', html)) == 1
-print("One exact showcase photo link without badge and native collection product routes verified.")
+assert sum(tag=="button" and a.get("aria-controls")=="studio-navigation" and a.get("aria-expanded")=="false" and "hidden" in a for tag,a in tags)==1
+assert "studio-navigation" in ids and "aria-current" in script
+assert "event.key === 'Escape'" in script and "menu-open" in script
+print("Four gallery shortcuts, exact amethyst purchase route, accessible phone disclosure, and current-section cue verified.")
 assert ".studio-gallery::after { pointer-events:none; }" in (root / "compact-studio.css").read_text()
 
 
@@ -264,7 +264,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-1488129a.css" in html
+assert "studio-photo-archive-a330cea9.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -272,13 +272,13 @@ print("20 displayed curated photographs, separate studio galleries, all local im
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-1488129a.css").read_text()
+photo_css = (root / "studio-photo-archive-a330cea9.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-1488129a.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-a330cea9.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -304,7 +304,7 @@ assert '<h2 id="audio-entry-title" class="sound-work-title">Mapping <em>Light Re
 assert ".sound#sound .sound-chamber-head{padding:12px 12px 9px" in photo_css and "justify-content:center;gap:8px 24px;min-height:0" in photo_css
 print("Commission card centered; deferred Motion concept removed without losing artwork or original audio.")
 
-assert "script-fd45f800.js" in html and (root/"script.js").is_file()
+assert "script-02328d47.js" in html and (root/"script.js").is_file()
 assert "listed-artwork-window" in photo_css and "translateY(-50%)" in photo_css
 print("Unified geometry gallery with exact listed painting and single turquoise view verified.")
 

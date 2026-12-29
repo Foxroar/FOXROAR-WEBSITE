@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 root = Path(__file__).resolve().parents[1] / "FOXROAR-GITHUB" / "dist"
 html = (root / "index.html").read_text(encoding="utf-8")
-script = (root / "script.js").read_text(encoding="utf-8")
+script = (root / "script-fd45f800.js").read_text(encoding="utf-8")
 listings = (root / "listings.js").read_text(encoding="utf-8")
 
 class Page(HTMLParser):
@@ -39,7 +39,7 @@ assert parse_qs(video.query)["end"] == ["30"]
 assert "https://www.youtube.com/watch?v=DTfC3k2PbUo" in links
 assert "data-preview-toggle" not in html and "setPreviewState" not in script
 for id in ("364907875599","365027059448","365049530100","366301273180","365425069431","365680476332"):
-    assert id in listings and id in script
+    assert id in listings and (id in script or id in html)
     assert (root / "assets" / "listings" / (id + ".webp")).is_file()
 for tag, attrs in tags:
     for key in ("href", "src"):
@@ -187,11 +187,10 @@ print("Approved transparent metallic crest, original wordmark and responsive pro
 group_text = script.split("const collectionGroups = [", 1)[1].split("function renderListings", 1)[0]
 groups = re.findall(r"title: '([^']+)', id: '([^']+)', items: \[(.*?)\]\}", group_text, re.S)
 assert [(title, ident) for title, ident, _ in groups] == [
-    ("Crystals & minerals", "crystals"), ("Orgonite pyramids", "orgonite-collection"),
-    ("Original artwork", "original-artwork")]
+    ("Crystals & minerals", "crystals"), ("Orgonite pyramids", "orgonite-collection")]
 catalog = dict(re.findall(r'\["(\d+)", "([^"]+)"\]', listings))
 all_ids = []
-for (title, _, items), expected in zip(groups, (12, 3, 1)):
+for (title, _, items), expected in zip(groups, (12, 3)):
     ids_in_group = re.findall(r"\['(\d+)', '[^']+'\]", items)
     assert len(ids_in_group) == expected
     for item_id in ids_in_group:
@@ -203,7 +202,9 @@ for (title, _, items), expected in zip(groups, (12, 3, 1)):
         else:
             assert not re.search("orgonite|painting|giza pyramid", catalog[item_id], re.I)
     all_ids.extend(ids_in_group)
-assert len(set(all_ids)) == 16
+assert len(set(all_ids)) == 15
+assert "364907875599" not in all_ids and "painting" in catalog["364907875599"].lower()
+assert html.count("https://www.ebay.com/itm/364907875599")==2 and "Original artwork" not in script
 assert "link.href = url;" in script and "imageLink.href = url;" in script
 assert "listing-photo-badge" not in script
 assert "grid-template-columns:repeat(3,minmax(0,1fr))" in compact
@@ -213,7 +214,7 @@ print("16 unique catalog-matched photos: 12 crystals, 3 orgonite pieces, 1 artwo
 geometry_section = html.split('id="sacred-geometry"', 1)[1].split("</section>", 1)[0]
 orgonite_section = html.split('id="orgonite"', 1)[1].split('id="sound"', 1)[0]
 assert '<h2 id="sacred-geometry-title">Sacred Geometry</h2>' in geometry_section
-assert "geometry-studies" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
+assert "unified-geometry-gallery" in geometry_section and "sacred-geometry-jewel.jpg" in geometry_section
 assert "sacred-geometry-triad.jpg" in geometry_section
 assert '<h2 id="orgonite-title">Orgonite</h2>' in orgonite_section
 assert "geometry-studies" not in orgonite_section
@@ -232,7 +233,10 @@ print("Larger individually colored app medallions and native accessible links ve
 # Recent original owner-supplied gallery stays separated from eBay listings.
 recent_geometry = html.split('id="recent-geometry"', 1)[1].split('</section>', 1)[0]
 recent_orgonite = html.split('id="bowl-studies"', 1)[1].split('</section>', 1)[0]
-assert len(re.findall(r'class="studio-photo"', recent_geometry)) == 8
+assert len(re.findall(r'class="studio-photo"', recent_geometry)) == 9
+assert recent_geometry.count('class="recent-study"')==9 and recent_geometry.count('class="recent-study listed-geometry"')==1
+assert "364907875599.webp" in geometry_section and "364907875599.webp" not in html.split('id="collection"',1)[1].split('</section>',1)[0]
+assert "turquoise-flower-1.webp" in recent_geometry and "turquoise-flower-2.webp" not in html and (root/"assets/foxroar-work/dec28-studies/turquoise-flower-2.webp").is_file()
 assert len([a for a in photos if "/dec28-studies/" in a["href"]]) == 7
 pyramid = html.split('id="layered-pyramid"', 1)[1].split("</section>", 1)[0]
 pyramid_photos = [a for t,a in tags if t=="a" and "pyramid-study-photo" in a.get("class","").split()]
@@ -248,26 +252,26 @@ assert "pyramid-" not in recent_orgonite
 assert html.count('class="bowl-more"') == 6
 assert sections.index("sacred-geometry") < sections.index("orgonite") < sections.index("layered-pyramid")
 new_photos = [a for t,a in tags if t=="a" and a.get("href","").startswith("./assets/foxroar-work/dec28-studies/")]
-assert len(new_photos)==21 and len({a["href"] for a in new_photos})==21
+assert len(new_photos)==20 and len({a["href"] for a in new_photos})==20
 assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.get("aria-label") and a.get("target")=="_blank" for a in new_photos)
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
-assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
+assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-7fc5d0cd.css" in html
+assert "studio-photo-archive-8c264dd2.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
-print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")
+print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
 # Fox's new navigation and flowing vessel display retain all existing content.
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-7fc5d0cd.css").read_text()
+photo_css = (root / "studio-photo-archive-8c264dd2.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-7fc5d0cd.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-8c264dd2.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -292,3 +296,7 @@ assert all(v not in html for v in ("Original work archive coming next", "Made wi
 assert '<h2 id="audio-entry-title" class="sound-work-title">Mapping <em>Light Realms</em></h2>' in html
 assert ".sound#sound .sound-chamber-head{padding:12px 12px 9px" in photo_css and "justify-content:center;gap:8px 24px;min-height:0" in photo_css
 print("Commission card centered; deferred Motion concept removed without losing artwork or original audio.")
+
+assert "script-fd45f800.js" in html and (root/"script.js").is_file()
+assert "listed-artwork-window" in photo_css and "translateY(-50%)" in photo_css
+print("Unified geometry gallery with exact listed painting and single turquoise view verified.")

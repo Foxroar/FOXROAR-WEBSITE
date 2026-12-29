@@ -253,7 +253,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==21 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-4207cc2a.css" in html
+assert "studio-photo-archive-7fc5d0cd.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("21 curated new photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -261,13 +261,13 @@ print("21 curated new photographs, separate studio galleries, all local image pa
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-4207cc2a.css").read_text()
+photo_css = (root / "studio-photo-archive-7fc5d0cd.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-4207cc2a.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-7fc5d0cd.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -287,5 +287,8 @@ print("Paired bowl and pyramid heroes; separate adjacent swipeable galleries ret
 
 assert any(tag=="article" and "commission-card" in attrs.get("class","").split() for tag,attrs in tags)
 assert ".orgonite .forms-grid>.commission-card{grid-column:1/-1;justify-self:center;width:min(100%,600px);text-align:center}" in photo_css
-assert "Commission inquiries" in orgonite_section and "03 / Audio" in html
+assert "Commission inquiries" in orgonite_section and "Made to order with your colors, minerals and symbols." in orgonite_section
+assert all(v not in html for v in ("Original work archive coming next", "Made with you", "03 / Audio", "Enter the<br><em>sound field.", "audio-threshold-copy", "A developing FOXROAR film series"))
+assert '<h2 id="audio-entry-title" class="sound-work-title">Mapping <em>Light Realms</em></h2>' in html
+assert ".sound#sound .sound-chamber-head{padding:12px 12px 9px" in photo_css and "justify-content:center;gap:8px 24px;min-height:0" in photo_css
 print("Commission card centered; deferred Motion concept removed without losing artwork or original audio.")

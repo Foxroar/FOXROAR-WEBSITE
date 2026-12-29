@@ -300,3 +300,12 @@ print("Commission card centered; deferred Motion concept removed without losing 
 assert "script-fd45f800.js" in html and (root/"script.js").is_file()
 assert "listed-artwork-window" in photo_css and "translateY(-50%)" in photo_css
 print("Unified geometry gallery with exact listed painting and single turquoise view verified.")
+
+# The sharper original Spectrum photograph must be used for both thumbnail and enlargement.
+spectrum_path="./assets/foxroar-work/dec28-studies/spectrum-focus-e8636e3c.webp"
+assert "spectrum-1.webp" not in html and (root/"assets/foxroar-work/dec28-studies/spectrum-1.webp").is_file()
+assert sum(t=="a" and a.get("href")==spectrum_path for t,a in tags)==1
+assert sum(t=="img" and a.get("src")==spectrum_path and a.get("width")=="1100" and a.get("height")=="1496" for t,a in tags)==1
+import hashlib
+assert hashlib.sha256((root/spectrum_path).read_bytes()).hexdigest()=="e8636e3c627a2a5e3d16c8704359f52715a11fb22a51f7fdc9d82a65d2e662c9"
+print("Sharper Spectrum source, exact dimensions and retained previous asset verified.")

@@ -27,7 +27,14 @@ assert {"#collection", "#sound"} <= set(links)
 assert any(url.startswith("https://www.ebay.com/") for url in links)
 assert "View on eBay" in script
 assert not any(tag == "form" or (tag == "input" and attrs.get("type") == "email") for tag, attrs in tags)
-assert "The studio list will open with The First Signal." in html
+assert "The First Signal" not in html
+assert "#contact" in links and "Contact the studio" in html
+mail_links = [urlsplit(link) for link in links if link.startswith("mailto:")]
+assert len(mail_links) == 2
+assert all(link.path == "foxroarstudios@gmail.com" for link in mail_links)
+assert {parse_qs(link.query)["subject"][0] for link in mail_links} == {"FOXROAR custom commission inquiry", "FOXROAR studio inquiry"}
+assert '<a class="card-status" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20custom%20commission%20inquiry">Commission inquiries</a>' in html
+assert '<a class="studio-email" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20studio%20inquiry">foxroarstudios@gmail.com</a>' in html
 assert "data-signup-form" not in script and "Notify me" not in html
 assert all(v not in html for v in ("Film in development", "motion-play", "motion-title", "Sacred Geometry in Motion format", "new drawing films", "A developing FOXROAR film series"))
 assert "assets/foxroar-work/sacred-geometry-triad.jpg" in html
@@ -257,7 +264,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-8c264dd2.css" in html
+assert "studio-photo-archive-1488129a.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -265,13 +272,13 @@ print("20 displayed curated photographs, separate studio galleries, all local im
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-8c264dd2.css").read_text()
+photo_css = (root / "studio-photo-archive-1488129a.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-8c264dd2.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-1488129a.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1

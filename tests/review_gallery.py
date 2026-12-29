@@ -151,7 +151,7 @@ assert any(a.get("class")=="app-observatory-all" and a.get("target")=="_blank" f
 print("Product-first order, short personal signature and native Apps sphere row verified.")
 
 assert ".hero .studio-showcase" in (root / "compact-studio.css").read_text()
-assert ".hero .studio-showcase{width:min(100%,1060px);max-width:none" in (root / "studio-photo-archive-2853e5f4.css").read_text()
+assert ".hero .studio-showcase{width:min(100%,1060px);max-width:none" in (root / "studio-photo-archive-797064cb.css").read_text()
 print("Dedicated responsive spacing below the emblem verified.")
 
 
@@ -265,7 +265,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-2853e5f4.css" in html
+assert "studio-photo-archive-797064cb.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -273,13 +273,13 @@ print("20 displayed curated photographs, separate studio galleries, all local im
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-2853e5f4.css").read_text()
+photo_css = (root / "studio-photo-archive-797064cb.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-2853e5f4.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-797064cb.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -339,3 +339,10 @@ print("Full-width four-work showcase, brass-framed Apps panel and no public-faci
 assert "Email about a commission" in html and "Copy email address" in html
 assert "./contact-actions-84e9d851.js" in html
 assert "navigator.clipboard.writeText" in (root/"contact-actions-84e9d851.js").read_text()
+
+assert html.index('class="listening-preview"') < html.index('class="listening-tracks"')
+assert "A brief glimpse of FOXROAR Chill Music" in html
+thumbs=[a for tag,a in tags if tag=="img" and a.get("class")=="track-artwork"]
+assert len(thumbs)==6 and all(a.get("alt") and a.get("width")=="320" and a.get("height")=="180" for a in thumbs)
+assert {a["src"] for a in thumbs} == {"https://i.ytimg.com/vi/"+id+"/mqdefault.jpg" for id in ["DTfC3k2PbUo","RD9Kaplifz4","DT6JBwRRFgs","KSvSD4l5sNQ","z6nA-XFkgKM","-NNrxM4w54E"]}
+print("Featured brief preview above six original artwork thumbnails with accessible outbound video links verified.")

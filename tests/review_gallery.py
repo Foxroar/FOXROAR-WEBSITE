@@ -33,8 +33,8 @@ mail_links = [urlsplit(link) for link in links if link.startswith("mailto:")]
 assert len(mail_links) == 2
 assert all(link.path == "foxroarstudios@gmail.com" for link in mail_links)
 assert {parse_qs(link.query)["subject"][0] for link in mail_links} == {"FOXROAR custom commission inquiry", "FOXROAR studio inquiry"}
-assert '<a class="card-status" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20custom%20commission%20inquiry">Commission inquiries</a>' in html
-assert '<a class="studio-email" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20studio%20inquiry">foxroarstudios@gmail.com</a>' in html
+assert '<a class="card-status" href="#contact">Commission inquiries</a>' in html
+assert '<a class="studio-email" id="studio-email-address" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20studio%20inquiry">foxroarstudios@gmail.com</a>' in html
 assert "data-signup-form" not in script and "Notify me" not in html
 assert all(v not in html for v in ("Film in development", "motion-play", "motion-title", "Sacred Geometry in Motion format", "new drawing films", "A developing FOXROAR film series"))
 assert "assets/foxroar-work/sacred-geometry-triad.jpg" in html
@@ -151,7 +151,7 @@ assert any(a.get("class")=="app-observatory-all" and a.get("target")=="_blank" f
 print("Product-first order, short personal signature and native Apps sphere row verified.")
 
 assert ".hero .studio-showcase" in (root / "compact-studio.css").read_text()
-assert ".hero .studio-showcase{width:min(100%,1060px);max-width:none" in (root / "studio-photo-archive-d2dbe002.css").read_text()
+assert ".hero .studio-showcase{width:min(100%,1060px);max-width:none" in (root / "studio-photo-archive-2853e5f4.css").read_text()
 print("Dedicated responsive spacing below the emblem verified.")
 
 
@@ -265,7 +265,7 @@ assert all(a["href"].startswith("./assets/foxroar-work/dec28-studies/") and a.ge
 new_images = [a for t,a in tags if t=="img" and "dec28-studies/" in a.get("src","")]
 assert len(new_images)==20 and all(a.get("alt") and a.get("width") and a.get("height") and a.get("loading")=="lazy" for a in new_images)
 assert {a["src"] for a in new_images} == {a["href"] for a in new_photos}
-assert "studio-photo-archive-d2dbe002.css" in html
+assert "studio-photo-archive-2853e5f4.css" in html
 assert all((root/a["src"]).is_file() for a in new_images)
 print("20 displayed curated photographs, separate studio galleries, all local image paths and enlargement links verified.")
 
@@ -273,13 +273,13 @@ print("20 displayed curated photographs, separate studio galleries, all local im
 portfolio_links = [a for tag,a in tags if tag=="a" and a.get("href")=="https://foxroar-professional-portfolio.vercel.app/"]
 assert len(portfolio_links)==1 and portfolio_links[0].get("target")=="_blank" and "noopener" in portfolio_links[0].get("rel","")
 assert any(a.get("class")=="bowl-studies-grid" and a.get("tabindex")=="0" and a.get("aria-label") for tag,a in tags if tag=="div")
-photo_css = (root / "studio-photo-archive-d2dbe002.css").read_text()
+photo_css = (root / "studio-photo-archive-2853e5f4.css").read_text()
 assert "scroll-snap-type:x proximity" in photo_css and "overflow-x:auto" in photo_css
 assert "grid-auto-columns:min(82%,310px)" in photo_css and "scroll-snap-align:start" in photo_css
 assert "height:clamp(175px,23vw,235px)" in photo_css
 print("Direct professional portfolio link, sacred geometry immediately after eBay collection, and scrollable vessel gallery verified.")
 
-assert (root / "studio-photo-archive-d2dbe002.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
+assert (root / "studio-photo-archive-2853e5f4.css").read_bytes() == (root / "studio-photo-archive.css").read_bytes()
 
 assert "Coasters</h3>" not in html and 'id="recent-orgonite"' not in html and "Orgonite in natural light" not in html
 assert orgonite_section.count('class="featured-bowl"')==1
@@ -302,7 +302,8 @@ assert any(tag=="article" and "commission-card" in attrs.get("class","").split()
 assert ".orgonite .forms-grid>.commission-card{grid-column:1/-1;justify-self:center;width:min(100%,600px);text-align:center}" in photo_css
 assert "Commission inquiries" in orgonite_section and "Made to order with your colors, minerals and symbols." in orgonite_section
 assert all(v not in html for v in ("Original work archive coming next", "Made with you", "03 / Audio", "Enter the<br><em>sound field.", "audio-threshold-copy", "A developing FOXROAR film series"))
-assert '<h2 id="audio-entry-title" class="sound-work-title">FOXROAR Chill Music</h2>' in html
+assert '<h2 id="audio-entry-title" class="sound-work-title"><a class="music-channel-title" href="https://www.youtube.com/@foxroarchillmusic5834"' in html
+assert "Visit the FOXROAR Chill Music channel" not in html
 assert any(tag=="details" and a.get("class")=="listening-preview" and "open" not in a for tag,a in tags)
 assert len([a for tag,a in tags if tag=="iframe"]) == 1
 assert "autoplay=1" not in html
@@ -334,3 +335,7 @@ assert ".hero .app-constellation{width:min(100%,760px)" in photo_css and "border
 assert "aspect-ratio:4/5;object-fit:contain" in photo_css
 assert ".hero .studio-showcase{width:100%}" in photo_css
 print("Full-width four-work showcase, brass-framed Apps panel and no public-facing Launchpad link verified.")
+
+assert "Email about a commission" in html and "Copy email address" in html
+assert "./contact-actions-84e9d851.js" in html
+assert "navigator.clipboard.writeText" in (root/"contact-actions-84e9d851.js").read_text()

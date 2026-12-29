@@ -213,3 +213,20 @@ html{scroll-padding-top:72px}
 .contact#contact .studio-contact-actions a,.contact#contact .studio-contact-actions button:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;border:1px solid #b9985a80;background:#11141b;color:#efd7a4;font:600 .95rem/1.2 var(--serif);cursor:pointer}
 .contact#contact .studio-contact-feedback:empty{display:none}
 .contact#contact .studio-contact-actions a:focus-visible,.contact#contact .studio-contact-actions button:focus-visible,.sound#sound .music-channel-title:focus-visible{outline:2px solid #efd7a4;outline-offset:2px}
+
+/* The featured excerpt is visually distinct; six actual video thumbnails link to YouTube. */
+.sound#sound .listening-collection{width:min(calc(100% - 28px),760px)}
+.sound#sound .listening-preview{max-width:580px;margin:2px auto 12px;padding:0;border:1px solid #c8a15a88;background:linear-gradient(120deg,#1c1e29,#10141c);text-align:left}
+.sound#sound .listening-preview summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,2vw,20px);padding:8px;align-items:center;justify-content:start}
+.sound#sound .listening-preview summary::before{content:none}
+.preview-artwork{position:relative;display:block;aspect-ratio:16/9;background:#0b0d13}
+.preview-artwork img,.listening-tracks .track-artwork{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:16/9}
+.preview-copy{display:grid;gap:4px;text-align:left;min-width:0}
+.preview-copy strong{font:600 clamp(1rem,2vw,1.25rem)/1.15 var(--serif);color:#fff0d1}
+.preview-copy>span{color:#edc87a;font-weight:600}
+.preview-copy small{font:500 .85rem/1.2 var(--serif);color:#d1c9bc}
+.listening-tracks{max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.listening-tracks a{position:relative;display:block;min-height:0;aspect-ratio:16/9;padding:0;overflow:hidden;background:#0b0d13}
+.listening-tracks .track-play,.preview-artwork .track-play{position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#f3deaf;background:#080b12de;border:1px solid #e4c58488;pointer-events:none;font-size:.8rem}
+.listening-tracks a:hover,.listening-tracks a:focus-visible{border-color:#efd7a4}
+@media(max-width:590px){.listening-tracks{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sound#sound .listening-preview summary{gap:8px;padding:6px}.preview-copy small{font-size:.75rem}.listening-tracks .track-play,.preview-artwork .track-play{width:25px;height:25px;bottom:4px;right:4px}}

@@ -346,3 +346,21 @@ thumbs=[a for tag,a in tags if tag=="img" and a.get("class")=="track-artwork"]
 assert len(thumbs)==6 and all(a.get("alt") and a.get("width")=="320" and a.get("height")=="180" for a in thumbs)
 assert {a["src"] for a in thumbs} == {"https://i.ytimg.com/vi/"+id+"/mqdefault.jpg" for id in ["DTfC3k2PbUo","RD9Kaplifz4","DT6JBwRRFgs","KSvSD4l5sNQ","z6nA-XFkgKM","-NNrxM4w54E"]}
 print("Featured brief preview above six original artwork thumbnails with accessible outbound video links verified.")
+
+# Public identity stays pinned to the studio, never a review host.
+import json
+from xml.etree import ElementTree
+site = "https://foxroar.org/"
+metadata = {a.get("property", a.get("name")): a.get("content") for t, a in tags if t == "meta"}
+assert [a["href"] for t,a in tags if t == "link" and a.get("rel") == "canonical"] == [site]
+assert metadata["og:url"] == site
+assert metadata["og:image"] == metadata["twitter:image"] == site + "foxroar-studios.jpg"
+assert (root / "foxroar-studios.jpg").read_bytes().startswith(b"\xff\xd8\xff")
+assert metadata["og:image:alt"] and metadata["twitter:card"] == "summary_large_image"
+assert metadata["og:title"] == "FOXROAR Studios | Sacred Geometry, Crystals & Orgonite"
+assert "Crystalline Ascension" in metadata["description"]
+schema = json.loads(html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0])
+assert schema["url"] == site and schema["name"] == "FOXROAR Studios"
+assert "Sitemap: " + site + "sitemap.xml" in (root / "robots.txt").read_text()
+assert [e.text for e in ElementTree.parse(root / "sitemap.xml").iterfind(".//{*}loc")] == [site]
+print("Studio canonical, share card, site name, crawler instructions and sitemap verified.")

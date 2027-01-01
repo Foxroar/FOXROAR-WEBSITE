@@ -1,13 +1,17 @@
 name: Hostinger read-only connection check
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hostinger-preflight.yml'
 permissions: {}
 concurrency:
   group: foxroar-hostinger-production
   cancel-in-progress: false
 jobs:
   check:
-    if: ${{ github.repository == 'Foxroar/FOXROAR-WEBSITE' && github.ref == 'refs/heads/main' }}
+    if: ${{ github.repository == 'Foxroar/FOXROAR-WEBSITE' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == 'd0bc23311fa912d5b32488927dd872591e652601' && startsWith(github.event.head_commit.message, 'FOXROAR-FTPS-BOOTSTRAP-20270101-READONLY'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: Hostinger-production

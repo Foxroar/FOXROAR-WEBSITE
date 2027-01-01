@@ -1,0 +1,87 @@
+name: Hostinger read-only connection check
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: foxroar-hostinger-production
+  cancel-in-progress: false
+jobs:
+  check:
+    if: ${{ github.repository == 'Foxroar/FOXROAR-WEBSITE' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: Hostinger-production
+    steps:
+      - name: Verify encrypted FTP and public homepage
+        env:
+          FTP_HOST: ${{ secrets.HOSTINGER_FTP_HOST }}
+          FTP_USER: ${{ secrets.HOSTINGER_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib
+          import hashlib
+          import os
+          import ssl
+          import urllib.parse
+          import urllib.request
+
+          # Only the delegated FOXROAR account, and only an encrypted, authenticated read.
+          host = os.environ.get("FTP_HOST", "")
+          user = os.environ.get("FTP_USER", "")
+          password = os.environ.get("FTP_PASSWORD", "")
+          if host != "ftp.foxroar.org" or not user or not password:
+              raise SystemExit("FAIL: missing configuration or unexpected hostname.")
+          del os.environ["FTP_USER"], os.environ["FTP_PASSWORD"]
+
+          limit = 2 * 1024 * 1024
+          context = ssl.create_default_context()
+          context.minimum_version = ssl.TLSVersion.TLSv1_2
+          ftp = ftplib.FTP_TLS(context=context, timeout=20)
+          digest = hashlib.sha256()
+          size = 0
+
+          def receive(block):
+              global size
+              size += len(block)
+              if size > limit:
+                  raise ValueError("size limit")
+              digest.update(block)
+
+          stage = "connect"
+          try:
+              ftp.connect(host, 21)
+              stage = "TLS certificate verification"
+              ftp.auth()
+              stage = "authentication"
+              ftp.login(user, password)
+              stage = "encrypted data connection"
+              ftp.prot_p()
+              stage = "read index.html from scoped FTP root"
+              ftp.retrbinary("RETR index.html", receive)
+              if not size:
+                  raise ValueError("empty index")
+              stage = "public HTTPS homepage comparison"
+              request = urllib.request.Request(
+                  "https://foxroar.org/",
+                  headers={"Cache-Control": "no-cache", "User-Agent": "FOXROAR-release-preflight/1"},
+              )
+              with urllib.request.urlopen(request, timeout=20, context=context) as response:
+                  url = urllib.parse.urlparse(response.geturl())
+                  if response.status != 200 or url.scheme != "https" or url.hostname not in {"foxroar.org", "www.foxroar.org"}:
+                      raise ValueError("unexpected public page")
+                  public = response.read(limit + 1)
+              if not public or len(public) > limit or hashlib.sha256(public).digest() != digest.digest():
+                  raise ValueError("homepage mismatch")
+          except ssl.SSLCertVerificationError:
+              raise SystemExit("FAIL: server TLS certificate did not validate. No insecure fallback.")
+          except Exception as error:
+              # Never echo server replies or exceptions: they may contain account details.
+              raise SystemExit("FAIL at " + stage + " (" + type(error).__name__ + "). No files changed.")
+          finally:
+              ftp.close()
+
+          print("PASS: strict TLS and scoped FTP authentication succeeded.")
+          print("PASS: read-only index.html matches the public HTTPS homepage.")
+          print("No file changes were attempted. Public homepage SHA-256: " + digest.hexdigest())
+          PY

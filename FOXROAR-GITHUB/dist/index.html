@@ -4,12 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c090b">
-  <title>FOXROAR Studios | Crystalline Ascension</title>
-  <meta name="description" content="Explore Crystalline Ascension by FOXROAR Studios, a gallery of hand-selected minerals, handmade orgonite, sacred geometry, visual art, and original sound.">
+  <title>FOXROAR Studios | Sacred Geometry, Crystals &amp; Orgonite</title>
+  <meta name="description" content="Explore FOXROAR Studios’ Crystalline Ascension collection of sacred geometry art, natural crystals and handmade orgonite, plus original music and creative apps.">
+  <link rel="canonical" href="https://foxroar.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FOXROAR Studios">
-  <meta property="og:title" content="FOXROAR Studios | Crystalline Ascension">
-  <meta property="og:description" content="A gallery of hand-selected minerals, handmade orgonite, sacred geometry, visual art, and original sound.">
+  <meta property="og:title" content="FOXROAR Studios | Sacred Geometry, Crystals &amp; Orgonite">
+  <meta property="og:description" content="Explore FOXROAR Studios’ Crystalline Ascension collection of sacred geometry art, natural crystals and handmade orgonite, plus original music and creative apps.">
+  <meta property="og:url" content="https://foxroar.org/">
+  <meta property="og:image" content="https://foxroar.org/foxroar-studios.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gold FOXROAR wordmark beside Spectrum, an original rainbow painting of interlocking circles.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://foxroar.org/foxroar-studios.jpg">
+  <meta name="twitter:image:alt" content="Gold FOXROAR wordmark beside Spectrum, an original rainbow painting of interlocking circles.">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"FOXROAR Studios","url":"https://foxroar.org/"}
+  </script>
   <link rel="icon" href="./assets/foxroar-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +33,21 @@
   <link rel="stylesheet" href="./materials.css">
   <link rel="stylesheet" href="./bowl-studies.css">
   <link rel="stylesheet" href="./apps-section.css?v=9">
-  <link rel="stylesheet" href="./compact-studio.css?v=6">
+  <link rel="stylesheet" href="./compact-studio.css?v=11">
+  <link rel="stylesheet" href="./studio-photo-archive-797064cb.css">
+  <style>
+    .celestial-app .sample-links {display:flex;justify-content:center;align-items:center;gap:0 16px;flex-wrap:wrap;}
+    .celestial-app .sky-sample {
+      display:inline-flex; flex-direction:column; justify-content:center; align-items:center;
+      min-height:44px; max-width:100%; margin-top:5px; padding:4px 3px;
+      color:#f6d18c; font:600 1rem/1.2 var(--serif, Georgia, serif);
+      text-align:center; text-decoration:none; text-wrap:balance; overflow-wrap:anywhere;
+    }
+    .celestial-app .sky-sample span { text-decoration:underline; text-underline-offset:3px; }
+    .celestial-app .sky-sample small { margin-top:4px; font-size:.85rem; color:#d4dbe5; }
+    .celestial-app .sky-sample:hover { color:#fff0d4; }
+    .celestial-app .sky-sample:focus-visible { outline:2px solid #efd7a4; outline-offset:2px; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -29,193 +56,143 @@
   <header class="site-header centered-header">
     <div class="header-inner shell">
       <a class="brand" href="#top" aria-label="FOXROAR home"><img src="./assets/identity/foxroar-studios-wordmark-v1.webp" alt="" width="2172" height="724"></a>
-      <nav aria-label="Primary navigation"><a href="#studio">The studio</a><a href="#foxroar-apps">Apps</a><a href="#collection">Collection</a><a href="#motion">Motion</a><a href="#sound">Audio</a><a href="#contact">Contact</a></nav>
+      <button type="button" class="studio-menu-toggle" aria-expanded="false" aria-controls="studio-navigation" hidden><span class="studio-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+      <nav id="studio-navigation" aria-label="Primary navigation"><a href="#studio">The studio</a><a href="#collection">Collection</a><a href="#foxroar-apps">Apps</a><a href="#sound">Audio</a><a href="#contact">Contact</a></nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero shell" id="top" aria-labelledby="hero-title">
-      <div class="hero-identity-mosaic">
+      <div class="hero-identity-mosaic" id="studio">
         <img class="hero-studio-logo" src="./assets/identity/foxroar-studios-lab-metallic-v1.webp" alt="FOXROAR Studios Lab" width="1200" height="938" fetchpriority="high">
       </div>
+      <div class="hero-copy studio-signature">
+        <h1 id="hero-title">Nature reveals patterns. Imagination gives them form.</h1>
+        <p class="hero-lede">From the symmetry of a crystal to the landscapes I hear in music, I turn curiosity into art, sound and tools for discovery.</p>
+      </div>
+      <section class="foxroar-apps app-constellation section shell" id="foxroar-apps" aria-labelledby="foxroar-apps-title">
+        <header class="foxroar-apps-head">
+          <h2 id="foxroar-apps-title">FOXROAR Apps</h2>
+        </header>
+        <div class="foxroar-apps-grid">
+          <article class="foxroar-app-card forma-app">
+            <a class="app-entry" id="guidance" href="https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" target="_blank" rel="noopener noreferrer" aria-label="Open Forma Sacra">
+              <span class="app-emblem forma-app-emblem" aria-hidden="true"><img src="./assets/forma-sacra/forma-sacra-icon.svg" alt="" width="128" height="128" loading="lazy"></span>
+              <p class="app-kicker">Geometry studio</p>
+              <h3>Forma Sacra</h3>
+            </a>
+            <p>Draw, explore, and learn sacred geometry with a precise interactive canvas and printable designs.</p>
+          </article>
+          <article class="foxroar-app-card locals-app">
+            <a class="app-entry" id="locals" href="https://treasure-coast-local-guide.leapingcow.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Open LOCALS">
+              <span class="app-emblem locals-app-emblem" aria-hidden="true">
+                <svg viewBox="0 0 96 96" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="48" cy="48" r="39" stroke="#d7c38d" opacity=".42"/>
+                  <circle cx="48" cy="48" r="32" stroke="#759e9f" stroke-dasharray="2 5" opacity=".65"/>
+                  <path d="M48 18c-13 0-23 10-23 23 0 16 23 36 23 36s23-20 23-36c0-13-10-23-23-23Z" stroke="#eac789" stroke-width="2.2" fill="#223d4b"/>
+                  <circle cx="48" cy="41" r="9" stroke="#9fd3d0" stroke-width="2"/>
+                  <path d="M30 76h36M48 10v5M12 48h5M79 48h5" stroke="#eac789" stroke-width="1.2" opacity=".65"/>
+                </svg>
+              </span>
+              <p class="app-kicker">Discover nearby</p>
+              <h3><span class="locals-wordmark">Locals</span><small class="locals-edition">Treasure Coast</small></h3>
+            </a>
+            <p>Discover independent businesses, local creators, events, and hidden gems across Florida’s Treasure Coast.</p>
+          </article>
+          <article class="foxroar-app-card celestial-app">
+            <a class="app-entry" id="celestial-architecture" href="https://celestial-architecture-compass-preview.leapingcow.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Open Celestial Architecture: Compass">
+              <span class="app-emblem celestial-app-emblem" aria-hidden="true"><img src="./assets/celestial-architecture/alchemical-compass-emblem.svg?v=2" alt="" width="128" height="128" loading="lazy" decoding="async"></span>
+              <p class="app-kicker">Symbolic self-discovery</p>
+              <h3>Celestial Architecture</h3>
+            </a>
+            <p>Explore a calculated natal chart and reflect on strengths, shadow, and integration through the Alchemical Compass.</p>
+            <div class="sample-links">
+            <a class="sky-sample" href="https://celestial-natal-wheel-review.maplevanilla5.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Try the Natal Wheel with a fictional sample chart (opens in a new tab)">
+              <span>Natal Wheel</span>
+              <small>Sample chart</small>
+            </a>
+            <a class="sky-sample" href="https://celestial-living-sky-review.leapingcow.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Try Living Sky with a fictional sample chart (opens in a new tab)">
+              <span>Try Living Sky</span>
+              <small>Sample chart</small>
+            </a>
+            </div>
+          </article>
+        </div>
+        <a class="app-observatory-all" href="https://foxroar-professional-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">Professional Portfolio</a>
+      </section>
       <figure class="studio-image studio-gallery hero-exhibits studio-showcase">
         <div class="studio-visual-grid">
-          <figure class="studio-stage studio-stage-geometry"><img src="./assets/foxroar-work/sacred-geometry-jewel.jpg" alt="Original jewel-toned sacred geometry drawing by FOXROAR" loading="eager"><figcaption><small>01 · Pattern</small><span>Sacred geometry</span></figcaption></figure>
-          <figure class="studio-stage studio-stage-crystal"><a class="listing-photo-link studio-listing-photo" href="https://www.ebay.com/itm/365027059448" aria-label="View amethyst quartz cluster from Uruguay on eBay"><img src="./assets/listings/365027059448.webp" alt="Deep violet amethyst cacoxenite quartz cluster from Uruguay" loading="eager"></a><figcaption><small>02 · Material</small><span>Natural crystal</span></figcaption></figure>
-          <figure class="studio-stage studio-stage-bowl"><img src="./assets/foxroar-work/orgonite-bowl-emerald.jpg" alt="Handmade emerald, gold, and opalescent orgonite bowl" loading="eager"><figcaption><small>03 · Vessel</small><span>Orgonite bowl</span></figcaption></figure>
-          <figure class="studio-stage studio-stage-pyramid"><img src="./assets/foxroar-work/orgonite-pyramid-copper.jpg" alt="Handmade black, copper, and silver layered orgonite pyramid" loading="eager"><figcaption><small>04 · Form</small><span>Orgonite pyramid</span></figcaption></figure>
+          <figure class="studio-stage studio-stage-geometry"><a class="studio-gallery-shortcut" href="#sacred-geometry" aria-label="Explore sacred geometry drawings"><img src="./assets/foxroar-work/sacred-geometry-jewel.jpg" alt="Original jewel-toned sacred geometry drawing by FOXROAR" loading="eager"></a><figcaption><small>01 · Pattern</small><span>Sacred geometry</span></figcaption></figure>
+          <figure class="studio-stage studio-stage-crystal"><a class="studio-gallery-shortcut" href="#collection" aria-label="Explore natural crystals and minerals"><img src="./assets/listings/365027059448.webp" alt="Deep violet amethyst cacoxenite quartz cluster from Uruguay" loading="eager"></a><figcaption><small>02 · Material</small><span>Natural crystal</span><a class="studio-sale-link" href="https://www.ebay.com/itm/365027059448" aria-label="View amethyst quartz cluster from Uruguay on eBay">eBay listing</a></figcaption></figure>
+          <figure class="studio-stage studio-stage-bowl"><a class="studio-gallery-shortcut" href="#bowl-studies" aria-label="Explore orgonite bowls"><img src="./assets/foxroar-work/orgonite-bowl-emerald.jpg" alt="Handmade emerald, gold, and opalescent orgonite bowl" loading="eager"></a><figcaption><small>03 · Vessel</small><span>Orgonite bowl</span></figcaption></figure>
+          <figure class="studio-stage studio-stage-pyramid"><a class="studio-gallery-shortcut" href="#layered-pyramid" aria-label="Explore orgonite pyramids"><img src="./assets/foxroar-work/orgonite-pyramid-copper.jpg" alt="Handmade black, copper, and silver layered orgonite pyramid" loading="eager"></a><figcaption><small>04 · Form</small><span>Orgonite pyramid</span></figcaption></figure>
         </div>
         <span class="image-sigil" aria-hidden="true"></span>
         <figcaption class="sr-only">FOXROAR process from sacred geometry and natural crystal to handmade orgonite bowls and pyramids</figcaption>
       </figure>
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> Crystalline Ascension by FOXROAR</p>
-        <h1 id="hero-title">Where matter meets <em>meaning.</em></h1>
-        <p class="hero-lede">We work with crystal, resin, drawing, and sound. The patterns we observe in nature give us a way to explore the connection we feel between science and spirit.</p>
-        <div class="hero-actions"><a class="button button-light" href="#collection">Explore the collection</a><a class="button button-dark" href="#studio">Our story</a></div>
-      </div>
-    </section>
-    <section class="studio studio-opening section shell" id="studio" aria-labelledby="studio-title">
-      <div class="studio-copy">
-        <p class="eyebrow"><span></span> The studio</p>
-        <h2 id="studio-title">A practice of attention.</h2>
-        <p class="studio-lede">We start with what we can observe: the faces of a crystal, the way resin sets, the proportions that emerge as we draw.</p>
-        <p>We bring those observations into handmade bowls, pyramids, and drawings. In that process, the patterns we encounter often mirror something we recognize in our spiritual lives. Sound gives us another way to spend time with that connection.</p>
-      </div>
-    </section>
-    <section class="foxroar-apps section shell" id="foxroar-apps" aria-labelledby="foxroar-apps-title">
-      <header class="foxroar-apps-head">
-        <p class="eyebrow">Digital explorations</p>
-        <h2 id="foxroar-apps-title">FOXROAR Apps</h2>
-        <p>Explore creative tools and discover hidden gems beyond the physical studio.</p>
-      </header>
-      <div class="foxroar-apps-grid">
-        <article class="foxroar-app-card forma-app">
-          <a class="app-entry" id="guidance" href="https://forma-sacra-studio.leapingcow.chatgpt.site/?from=foxroar" target="_blank" rel="noopener noreferrer" aria-label="Open Forma Sacra">
-            <span class="app-emblem forma-app-emblem" aria-hidden="true"><img src="./assets/forma-sacra/forma-sacra-icon.svg" alt="" width="128" height="128" loading="lazy"></span>
-            <p class="app-kicker">Geometry studio</p>
-            <h3>Forma Sacra</h3>
-          </a>
-          <p>Draw, explore, and learn sacred geometry with a precise interactive canvas and printable designs.</p>
-        </article>
-        <article class="foxroar-app-card locals-app">
-          <a class="app-entry" id="locals" href="https://treasure-coast-local-guide.leapingcow.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Open LOCALS">
-            <span class="app-emblem locals-app-emblem" aria-hidden="true">
-              <svg viewBox="0 0 96 96" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="48" cy="48" r="39" stroke="#d7c38d" opacity=".42"/>
-                <circle cx="48" cy="48" r="32" stroke="#759e9f" stroke-dasharray="2 5" opacity=".65"/>
-                <path d="M48 18c-13 0-23 10-23 23 0 16 23 36 23 36s23-20 23-36c0-13-10-23-23-23Z" stroke="#eac789" stroke-width="2.2" fill="#223d4b"/>
-                <circle cx="48" cy="41" r="9" stroke="#9fd3d0" stroke-width="2"/>
-                <path d="M30 76h36M48 10v5M12 48h5M79 48h5" stroke="#eac789" stroke-width="1.2" opacity=".65"/>
-              </svg>
-            </span>
-            <p class="app-kicker">Discover nearby</p>
-            <h3><span class="locals-wordmark">Locals</span><small class="locals-edition">Treasure Coast</small></h3>
-          </a>
-          <p>Discover independent businesses, local creators, events, and hidden gems across Florida’s Treasure Coast.</p>
-        </article>
-        <article class="foxroar-app-card celestial-app">
-          <a class="app-entry" id="celestial-architecture" href="https://celestial-architecture-compass-preview.leapingcow.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Open Celestial Architecture">
-            <span class="app-emblem celestial-app-emblem" aria-hidden="true"><img src="./assets/celestial-architecture/alchemical-compass-emblem.svg?v=2" alt="" width="128" height="128" loading="lazy" decoding="async"></span>
-            <p class="app-kicker">Symbolic self-discovery</p>
-            <h3>Celestial Architecture</h3>
-          </a>
-          <p>Explore a calculated natal chart and reflect on strengths, shadow, and integration through the Alchemical Compass.</p>
-        </article>
-      </div>
     </section>
     <section class="collection section shell" id="collection" aria-labelledby="collection-title">
-      <header class="section-head"><div><p class="eyebrow"><span></span> Six featured works</p><h2 id="collection-title">The collection</h2></div><div class="collection-intro"><p>A considered selection of crystals, handmade orgonite, and original geometry. Explore the complete living inventory on eBay.</p><a class="collection-store-link" href="https://www.ebay.com/sch/i.html?_ssn=crystalline_ascenscion" target="_blank" rel="noopener noreferrer">View the complete eBay collection</a></div></header>
-      <div class="collection-grid" data-listing-grid></div>
+      <header class="section-head"><div><h2 id="collection-title">The collection</h2></div></header>
+      <div class="collection-groups" data-listing-grid></div>
       <noscript><p class="collection-noscript">Enable JavaScript to view the complete collection, or visit Crystalline Ascenscion on eBay.</p></noscript>
     </section>
-    <div class="ritual-divider shell" aria-hidden="true"><span></span></div>
+    <section class="sacred-geometry section shell" id="sacred-geometry" aria-labelledby="sacred-geometry-title">
+      <header class="section-head"><div><p class="eyebrow"><span></span> Original drawings</p><h2 id="sacred-geometry-title">Sacred Geometry</h2></div><p>Hand-drawn explorations of proportion, symmetry, color, and form. Each piece is an original FOXROAR study.</p></header>
+      <div class="studio-photo-archive unified-geometry-gallery" id="recent-geometry" aria-label="Original FOXROAR sacred geometry studies"><div class="recent-study-grid geometry-recent-grid"><article class="recent-study"><h4>Jewel geometry</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/sacred-geometry-jewel.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Original jewel-toned sacred geometry drawing by FOXROAR"><img src="./assets/foxroar-work/sacred-geometry-jewel.jpg" alt="Original jewel-toned sacred geometry drawing by FOXROAR" width="1392" height="1500" loading="lazy"></a></div></article><article class="recent-study"><h4>Luminous triad</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/sacred-geometry-triad.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Original luminous blue, gold, green, and violet sacred geometry artwork by FOXROAR"><img src="./assets/foxroar-work/sacred-geometry-triad.jpg" alt="Original luminous blue, gold, green, and violet sacred geometry artwork by FOXROAR" width="1125" height="1500" loading="lazy"></a></div></article><article class="recent-study listed-geometry"><h4>Sacred geometry painting</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo listed-geometry-photo" href="https://www.ebay.com/itm/364907875599" aria-label="View original hand-drawn sacred geometry painting on eBay"><span class="listed-artwork-window"><img src="./assets/listings/364907875599.webp" alt="Original hand-drawn sacred geometry painting, 369 Encoded" width="231" height="500" loading="lazy" decoding="async"></span></a></div><a class="card-status" href="https://www.ebay.com/itm/364907875599" target="_blank" rel="noopener noreferrer" aria-label="View original hand-drawn sacred geometry painting on eBay">View on eBay</a></article><article class="recent-study"><h4>Solar star study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/solar-star-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Blue and gold six-pointed star with layered petals on a sunset-colored ground"><img src="./assets/foxroar-work/dec28-studies/solar-star-1.webp" alt="Blue and gold six-pointed star with layered petals on a sunset-colored ground" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Orbital flower study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/orbital-flower-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: White overlapping circle geometry surrounded by blue, green and orange rings"><img src="./assets/foxroar-work/dec28-studies/orbital-flower-1.webp" alt="White overlapping circle geometry surrounded by blue, green and orange rings" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Spectrum study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/spectrum-focus-e8636e3c.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Interlocking circular geometry on a red, yellow, green and blue painted ground"><img src="./assets/foxroar-work/dec28-studies/spectrum-focus-e8636e3c.webp" alt="Interlocking circular geometry on a red, yellow, green and blue painted ground" width="1100" height="1496" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Jewel geometry study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/jewel-detail-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Jewel-toned circular drawing within a fringed black and white edge"><img src="./assets/foxroar-work/dec28-studies/jewel-detail-1.webp" alt="Jewel-toned circular drawing within a fringed black and white edge" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Turquoise flower study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/turquoise-flower-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Gold and pale silver petals on a turquoise geometric canvas"><img src="./assets/foxroar-work/dec28-studies/turquoise-flower-1.webp" alt="Gold and pale silver petals on a turquoise geometric canvas" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Luminous triad in natural light</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/triad-light-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Blue green and gold overlapping geometric circles photographed in daylight"><img src="./assets/foxroar-work/dec28-studies/triad-light-1.webp" alt="Blue green and gold overlapping geometric circles photographed in daylight" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article><article class="recent-study"><h4>Ember flower study</h4><div class="recent-study-images" data-photo-count="1"><a class="studio-photo" href="./assets/foxroar-work/dec28-studies/ember-flower-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Dark interlocking flower and circle geometry on orange-red canvas"><img src="./assets/foxroar-work/dec28-studies/ember-flower-1.webp" alt="Dark interlocking flower and circle geometry on orange-red canvas" width="1087" height="1450" loading="lazy" decoding="async"></a></div></article></div></div>
+    </section>
     <section class="orgonite section" id="orgonite" aria-labelledby="orgonite-title"><div class="shell">
-      <header class="section-head"><div><p class="eyebrow"><span></span> Orgonite practice</p><h2 id="orgonite-title">Working with resin.</h2></div><p>Each piece begins with resin, mineral, and metal. Its shape determines how it lives in a room, rests in the hand, or becomes part of a daily ritual.</p></header>
-      <div class="practice-gallery geometry-studies" aria-label="Original FOXROAR sacred geometry studies">
-        <figure class="practice-shot"><img src="./assets/foxroar-work/sacred-geometry-jewel.jpg" alt="Original jewel-toned sacred geometry drawing by FOXROAR" width="1392" height="1500" loading="lazy"><figcaption><span>Jewel geometry</span><small>Original hand-drawn study</small></figcaption></figure>
-        <figure class="practice-shot"><img src="./assets/foxroar-work/sacred-geometry-triad.jpg" alt="Original luminous blue, gold, green, and violet sacred geometry artwork by FOXROAR" width="1125" height="1500" loading="lazy"><figcaption><span>Luminous triad</span><small>Original hand-drawn study</small></figcaption></figure>
-      </div>
+      <header class="section-head orgonite-heading"><div><h2 id="orgonite-title">Orgonite</h2></div></header>
       <div class="forms-grid">
         <article class="form-card form-featured form-with-media">
-          <span class="form-number">01</span>
-          <div class="form-media form-media-duo">
-            <figure><img src="./assets/foxroar-work/orgonite-bowl-emerald.jpg" alt="Handmade emerald, gold, and opalescent orgonite bowl with a sacred geometry emblem" width="1125" height="1500" loading="lazy"><figcaption>Emerald field bowl</figcaption></figure>
-            <figure><img src="./assets/foxroar-work/orgonite-bowl-sunlit.jpg" alt="Sunlit profile of a handmade black and gold orgonite bowl" width="1125" height="1500" loading="lazy"><figcaption>Solar vessel</figcaption></figure>
-          </div>
-          <div class="form-content"><p class="card-index">Signature form</p><h3>Orgonite bowls</h3><p>The central expression of the collection: hand-poured vessels developed as individual compositions.</p><small>One of one · Made by hand</small></div>
-          <section class="bowl-studies" id="bowl-studies" aria-labelledby="bowl-studies-title">
-            <header class="bowl-studies-head"><p class="eyebrow">Original FOXROAR vessels</p><h4 id="bowl-studies-title">Vessel studies</h4><p>Look closely at the interior, the layers, and the underside. Tap any photograph for a larger view.</p></header>
-            <div class="bowl-studies-grid">
-              <article class="bowl-study"><h5>Emerald &amp; bronze</h5><p>A green rim, bronze-toned interior and intricate geometric center.</p><div class="bowl-study-images">
-                <a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/emerald.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Oblique view of the emerald-rimmed bowl"><img src="./assets/foxroar-work/bowl-studies/emerald.jpg" alt="Oblique view of the emerald-rimmed bowl" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the geometric emblem"><img src="./assets/foxroar-work/bowl-studies/emerald-center.jpg" alt="Overhead view of the geometric emblem" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Ribbed exterior profile"><img src="./assets/foxroar-work/bowl-studies/emerald-profile.jpg" alt="Ribbed exterior profile" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Gold-flecked underside"><img src="./assets/foxroar-work/bowl-studies/emerald-base.jpg" alt="Gold-flecked underside" width="1080" height="1440" loading="lazy" decoding="async"></a>
-              </div></article>
-              <article class="bowl-study"><h5>Black &amp; gold</h5><p>Dark concentric bands and a luminous central medallion.</p><div class="bowl-study-images">
-                <a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/black-gold.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the black-and-gold bowl"><img src="./assets/foxroar-work/bowl-studies/black-gold.jpg" alt="Angled view of the black-and-gold bowl" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the central medallion"><img src="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" alt="Overhead view of the central medallion" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Gold-toned ribbed exterior"><img src="./assets/foxroar-work/bowl-studies/black-gold-profile.jpg" alt="Gold-toned ribbed exterior" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Black and gold patterned underside"><img src="./assets/foxroar-work/bowl-studies/black-gold-base.jpg" alt="Black and gold patterned underside" width="1080" height="1440" loading="lazy" decoding="async"></a>
-              </div></article>
-              <article class="bowl-study"><h5>Soft gold &amp; crystal</h5><p>A pale metallic interior with a concentrated mineral-like center.</p><div class="bowl-study-images">
-                <a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/crystal-gold.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the pale gold bowl"><img src="./assets/foxroar-work/bowl-studies/crystal-gold.jpg" alt="Angled view of the pale gold bowl" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the crystal-inset center"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-center.jpg" alt="Overhead view of the crystal-inset center" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-detail.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Close view of the embedded fragments"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-detail.jpg" alt="Close view of the embedded fragments" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Ribbed bowl and speckled underside"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-base.jpg" alt="Ribbed bowl and speckled underside" width="1080" height="1440" loading="lazy" decoding="async"></a>
-              </div></article>
-              <article class="bowl-study"><h5>Copper &amp; turquoise</h5><p>Layered rings of copper, silvery violet, and an aquatic blue rim.</p><div class="bowl-study-images">
-                <a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/copper-turquoise.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the copper and turquoise bowl"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise.jpg" alt="Angled view of the copper and turquoise bowl" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/copper-turquoise-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the layered bands"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise-center.jpg" alt="Overhead view of the layered bands" width="1080" height="1440" loading="lazy" decoding="async"></a>
-                <a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/copper-turquoise-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Side view revealing the colored layers"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise-profile.jpg" alt="Side view revealing the colored layers" width="1080" height="1440" loading="lazy" decoding="async"></a>
-              </div></article>
+          <section class="bowl-studies" id="bowl-studies" aria-label="Orgonite vessel photographs">
+            <h3 class="bowl-gallery-title">Bowls</h3>
+            <figure class="featured-bowl"><a class="bowl-study-photo featured-bowl-photo" href="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge featured black and gold bowl"><img src="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" alt="Black and gold orgonite bowl with a luminous central medallion, viewed from above" width="1080" height="1440" loading="lazy" decoding="async"></a></figure>
+            <div class="bowl-studies-grid" role="region" aria-label="Scrollable vessel gallery" tabindex="0">
+              <article class="bowl-study"><h5>Emerald &amp; bronze</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/emerald.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Oblique view of the emerald-rimmed bowl"><img src="./assets/foxroar-work/bowl-studies/emerald.jpg" alt="Oblique view of the emerald-rimmed bowl" width="1080" height="1440" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (3)</summary><p class="bowl-detail-note">A green rim, bronze-toned interior and intricate geometric center.</p><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the geometric emblem"><img src="./assets/foxroar-work/bowl-studies/emerald-center.jpg" alt="Overhead view of the geometric emblem" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Ribbed exterior profile"><img src="./assets/foxroar-work/bowl-studies/emerald-profile.jpg" alt="Ribbed exterior profile" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/emerald-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Gold-flecked underside"><img src="./assets/foxroar-work/bowl-studies/emerald-base.jpg" alt="Gold-flecked underside" width="1080" height="1440" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Black &amp; gold</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/black-gold.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the black-and-gold bowl"><img src="./assets/foxroar-work/bowl-studies/black-gold.jpg" alt="Angled view of the black-and-gold bowl" width="1080" height="1440" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (3)</summary><p class="bowl-detail-note">Dark concentric bands and a luminous central medallion.</p><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the central medallion"><img src="./assets/foxroar-work/bowl-studies/black-gold-center.jpg" alt="Overhead view of the central medallion" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Gold-toned ribbed exterior"><img src="./assets/foxroar-work/bowl-studies/black-gold-profile.jpg" alt="Gold-toned ribbed exterior" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/black-gold-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Black and gold patterned underside"><img src="./assets/foxroar-work/bowl-studies/black-gold-base.jpg" alt="Black and gold patterned underside" width="1080" height="1440" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Soft gold &amp; crystal</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/crystal-gold.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the pale gold bowl"><img src="./assets/foxroar-work/bowl-studies/crystal-gold.jpg" alt="Angled view of the pale gold bowl" width="1080" height="1440" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (3)</summary><p class="bowl-detail-note">A pale metallic interior with a concentrated mineral-like center.</p><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the crystal-inset center"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-center.jpg" alt="Overhead view of the crystal-inset center" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-detail.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Close view of the embedded fragments"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-detail.jpg" alt="Close view of the embedded fragments" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/crystal-gold-base.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Ribbed bowl and speckled underside"><img src="./assets/foxroar-work/bowl-studies/crystal-gold-base.jpg" alt="Ribbed bowl and speckled underside" width="1080" height="1440" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Copper &amp; turquoise</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/bowl-studies/copper-turquoise.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Angled view of the copper and turquoise bowl"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise.jpg" alt="Angled view of the copper and turquoise bowl" width="1080" height="1440" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (2)</summary><p class="bowl-detail-note">Layered rings of copper, silvery violet, and an aquatic blue rim.</p><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/copper-turquoise-center.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Overhead view of the layered bands"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise-center.jpg" alt="Overhead view of the layered bands" width="1080" height="1440" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/bowl-studies/copper-turquoise-profile.jpg" target="_blank" rel="noopener" aria-label="Open larger view: Side view revealing the colored layers"><img src="./assets/foxroar-work/bowl-studies/copper-turquoise-profile.jpg" alt="Side view revealing the colored layers" width="1080" height="1440" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Round resin study</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/dec28-studies/round-resin-study-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Round dark copper-colored resin piece with a central geometric medallion"><img src="./assets/foxroar-work/dec28-studies/round-resin-study-1.webp" alt="Round dark copper-colored resin piece with a central geometric medallion" width="1087" height="1450" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (2)</summary><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/dec28-studies/round-resin-study-2.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Alternate natural-light view of the round resin piece"><img src="./assets/foxroar-work/dec28-studies/round-resin-study-2.webp" alt="Alternate natural-light view of the round resin piece" width="1087" height="1450" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/dec28-studies/round-resin-study-3.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Sunlit view with metallic particles around the central design"><img src="./assets/foxroar-work/dec28-studies/round-resin-study-3.webp" alt="Sunlit view with metallic particles around the central design" width="1087" height="1450" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Ribbed vessel in sunlight</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/dec28-studies/ribbed-vessel-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Oblique view of a ribbed resin bowl with a textured mineral-like center"><img src="./assets/foxroar-work/dec28-studies/ribbed-vessel-1.webp" alt="Oblique view of a ribbed resin bowl with a textured mineral-like center" width="1087" height="1450" loading="lazy" decoding="async"></a><details class="bowl-more"><summary>More views (3)</summary><div class="bowl-more-grid"><a class="bowl-study-photo" href="./assets/foxroar-work/dec28-studies/ribbed-vessel-2.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Side profile of the ribbed bowl"><img src="./assets/foxroar-work/dec28-studies/ribbed-vessel-2.webp" alt="Side profile of the ribbed bowl" width="1087" height="1450" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/dec28-studies/ribbed-vessel-3.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Overhead view of the pale central detail and translucent bowl rim"><img src="./assets/foxroar-work/dec28-studies/ribbed-vessel-3.webp" alt="Overhead view of the pale central detail and translucent bowl rim" width="1087" height="1450" loading="lazy" decoding="async"></a><a class="bowl-study-photo" href="./assets/foxroar-work/dec28-studies/ribbed-vessel-4.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Alternate exterior view of the bowl in sunlight"><img src="./assets/foxroar-work/dec28-studies/ribbed-vessel-4.webp" alt="Alternate exterior view of the bowl in sunlight" width="1087" height="1450" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study"><h5>Emerald field bowl</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/orgonite-bowl-emerald.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Handmade emerald, gold, and opalescent orgonite bowl with a sacred geometry emblem"><img src="./assets/foxroar-work/orgonite-bowl-emerald.jpg" alt="Handmade emerald, gold, and opalescent orgonite bowl with a sacred geometry emblem" width="1125" height="1500" loading="lazy"></a></div></article>
+              <article class="bowl-study"><h5>Solar vessel</h5><div class="bowl-study-images"><a class="bowl-study-photo bowl-study-main" href="./assets/foxroar-work/orgonite-bowl-sunlit.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Sunlit profile of a handmade black and gold orgonite bowl"><img src="./assets/foxroar-work/orgonite-bowl-sunlit.jpg" alt="Sunlit profile of a handmade black and gold orgonite bowl" width="1125" height="1500" loading="lazy"></a></div></article>
+            </div>
+          </section>
+          <section class="bowl-studies pyramid-carousel" id="layered-pyramid" aria-labelledby="pyramid-title">
+            <h3 id="pyramid-title">Pyramids</h3>
+            <figure class="featured-pyramid"><a class="bowl-study-photo pyramid-study-photo featured-pyramid-photo" href="./assets/foxroar-work/orgonite-pyramid-copper.jpg" target="_blank" rel="noopener noreferrer" aria-label="Enlarge featured layered pyramid"><img src="./assets/foxroar-work/orgonite-pyramid-copper.jpg" alt="Handmade black, copper, and silver layered orgonite pyramid" width="1125" height="1500" loading="lazy"></a></figure>
+            <div class="bowl-studies-grid pyramid-studies-grid" role="region" tabindex="0" aria-label="Scrollable pyramid gallery">
+              <article class="bowl-study pyramid-study"><h5>Layered pyramid</h5><div class="bowl-study-images"><a class="bowl-study-photo pyramid-study-photo bowl-study-main" href="./assets/foxroar-work/orgonite-pyramid-copper.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Original layered pyramid"><img src="./assets/foxroar-work/orgonite-pyramid-copper.jpg" alt="Handmade black, copper, and silver layered orgonite pyramid" width="1125" height="1500" loading="lazy"></a></div></article>
+              <article class="bowl-study pyramid-study"><h5>Gold-flecked pyramid</h5><div class="bowl-study-images"><a class="bowl-study-photo pyramid-study-photo bowl-study-main" href="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Front view of a gold-flecked translucent resin pyramid held in sunlight"><img src="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-1.webp" alt="Front view of a gold-flecked translucent resin pyramid held in sunlight" width="1087" height="1450" loading="lazy" decoding="async"></a><details class="bowl-more pyramid-more"><summary>More views (2)</summary><div class="bowl-more-grid"><a class="bowl-study-photo pyramid-study-photo" href="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-2.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Oblique view showing the glittering pyramid faces"><img src="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-2.webp" alt="Oblique view showing the glittering pyramid faces" width="1087" height="1450" loading="lazy" decoding="async"></a><a class="bowl-study-photo pyramid-study-photo" href="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-3.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Underside of the gold-flecked pyramid"><img src="./assets/foxroar-work/dec28-studies/gold-flecked-pyramid-3.webp" alt="Underside of the gold-flecked pyramid" width="1087" height="1450" loading="lazy" decoding="async"></a></div></details></div></article>
+              <article class="bowl-study pyramid-study"><h5>Layered pyramid study</h5><div class="bowl-study-images"><a class="bowl-study-photo pyramid-study-photo bowl-study-main" href="./assets/foxroar-work/dec28-studies/layered-pyramid-study-1.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Gold and dark speckled bands on a handmade pyramid"><img src="./assets/foxroar-work/dec28-studies/layered-pyramid-study-1.webp" alt="Gold and dark speckled bands on a handmade pyramid" width="1087" height="1450" loading="lazy" decoding="async"></a><details class="bowl-more pyramid-more"><summary>More views (2)</summary><div class="bowl-more-grid"><a class="bowl-study-photo pyramid-study-photo" href="./assets/foxroar-work/dec28-studies/layered-pyramid-study-2.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: Side view of the layered pyramid in natural light"><img src="./assets/foxroar-work/dec28-studies/layered-pyramid-study-2.webp" alt="Side view of the layered pyramid in natural light" width="1087" height="1450" loading="lazy" decoding="async"></a><a class="bowl-study-photo pyramid-study-photo" href="./assets/foxroar-work/dec28-studies/layered-pyramid-study-3.webp" target="_blank" rel="noopener noreferrer" aria-label="Open larger view: View of the pyramid apex and triangular faces from above"><img src="./assets/foxroar-work/dec28-studies/layered-pyramid-study-3.webp" alt="View of the pyramid apex and triangular faces from above" width="1087" height="1450" loading="lazy" decoding="async"></a></div></details></div></article>
             </div>
           </section>
         </article>
-        <article class="form-card form-with-media form-pyramid" id="layered-pyramid">
-          <span class="form-number">02</span>
-          <div class="form-media"><figure><img src="./assets/foxroar-work/orgonite-pyramid-copper.jpg" alt="Handmade black, copper, and silver layered orgonite pyramid" width="1125" height="1500" loading="lazy"><figcaption>Layered pyramid</figcaption></figure></div>
-          <div class="form-content"><p class="card-index">Focused geometry</p><h3>Pyramids</h3><p>Layered mineral and metal compositions formed around a strong geometric axis.</p><small>Copper · Silver · Flower of Life</small></div>
-        </article>
-        <article class="form-card form-awaiting"><span class="form-number">03</span><p class="card-index">Functional series</p><h3>Coasters</h3><p>A future small-format series where pattern, utility, and material depth will meet.</p><small>In development</small></article>
-        <article class="form-card form-wide form-awaiting"><span class="form-number">04</span><p class="card-index">Made with you</p><h3>Custom pieces</h3><p>Commissioned forms built around selected colors, minerals, symbols, or intentions.</p><small>Original work archive coming next</small><a class="card-status" href="#contact">Commission inquiries</a></article>
+        <article class="form-card form-wide form-awaiting commission-card"><div class="commission-copy"><h3>Custom pieces</h3><p>Made to order with your colors, minerals and symbols.</p></div><a class="card-status" href="#contact">Commission inquiries</a></article>
       </div>
     </div></section>
-    <section class="motion section" id="motion" aria-labelledby="motion-title">
-      <div class="shell">
-        <header class="motion-intro">
-          <p class="eyebrow"><span></span> 03 / Drawing studies</p>
-          <p class="motion-kicker">A developing FOXROAR film series</p>
-          <h2 id="motion-title">Sacred Geometry<br><em>in Motion.</em></h2>
-          <p>Watch the line become structure. Fox draws, reflects on the nature and inspiration of each piece, and lets original sound carry the finished form into another dimension.</p>
-        </header>
-        <article class="motion-feature" aria-labelledby="motion-study-title">
-          <figure class="motion-film">
-            <img src="./assets/foxroar-work/sacred-geometry-triad.jpg" alt="Luminous hand-drawn FOXROAR sacred geometry artwork prepared for a future drawing film" width="1125" height="1500" loading="lazy">
-            <span class="motion-film-shade" aria-hidden="true"></span>
-            <figcaption><span>Study 001</span><span>Film in development</span></figcaption>
-          </figure>
-          <div class="motion-feature-copy">
-            <p class="motion-label">The first study</p>
-            <h3 id="motion-study-title">Drawing the pattern</h3>
-            <p>A close, unhurried view of the work taking shape by hand—followed by a short reflection on its structure, symbols, and source of inspiration.</p>
-            <ul class="motion-notes" aria-label="Episode elements"><li>Process</li><li>Structure</li><li>Inspiration</li><li>Original sound</li></ul>
-            <a class="button button-dark motion-cta" href="#contact"><span>Hear when the first film arrives</span><span aria-hidden="true">↓</span></a>
-          </div>
-        </article>
-        <div class="motion-rhythm" aria-label="Sacred Geometry in Motion format">
-          <div><span>01</span><h3>Draw</h3><p>The geometry unfolds in real time or quiet time-lapse.</p></div>
-          <div><span>02</span><h3>Reflect</h3><p>Fox shares the nature, inspiration, and language of the piece.</p></div>
-          <div><span>03</span><h3>Listen</h3><p>Original FOXROAR sound completes the visual transmission.</p></div>
-        </div>
-      </div>
-    </section>
+
     <section class="sound section" id="sound" aria-labelledby="audio-entry-title">
-      <header class="shell audio-threshold">
-        <p class="audio-index">04 / Audio</p>
-        <div class="audio-threshold-title"><p>FOXROAR AUDIO</p><h2 id="audio-entry-title">Enter the<br><em>sound field.</em></h2></div>
-        <p class="audio-threshold-copy">Original ambient work, visual transmissions, and listening spaces composed as another form of material.</p>
-      </header>
-      <div class="shell sound-chamber">
+      <div class="shell sound-chamber listening-collection">
         <div class="sound-chamber-geometry" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div></div>
         <header class="sound-chamber-head">
-          <p class="eyebrow"><span></span> Original sound</p>
-          <p class="chill-channel">FOXROAR CHILL MUSIC</p>
-          <h3 class="sound-work-title">Mapping <em>Light Realms</em></h3>
-          <p class="sound-intro">An original meeting of sound, sacred geometry, and moving image—created as a space for reflection, attunement, and intentional listening.</p>
-          <p class="sound-excerpt">Play the 30-second excerpt below.</p>
+          <h2 id="audio-entry-title" class="sound-work-title"><a class="music-channel-title" href="https://www.youtube.com/@foxroarchillmusic5834" target="_blank" rel="noopener noreferrer" aria-label="FOXROAR Chill Music on YouTube">FOXROAR Chill Music</a></h2>
         </header>
-        <div class="chill-video-frame">
-          <iframe id="mapping-light-realms-video" data-mapping-video src="https://www.youtube-nocookie.com/embed/DTfC3k2PbUo?rel=0&amp;end=30" title="Foxroar Chill Music — Mapping Light Realms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <footer class="sound-chamber-footer">
-          <p class="chill-meta">Sacred geometry music video <span>·</span> 4:26</p>
-          <a class="button button-dark" href="https://www.youtube.com/watch?v=DTfC3k2PbUo" target="_blank" rel="noopener noreferrer">Watch the full video on YouTube</a>
-          <a class="button button-dark chill-channel-link" href="https://www.youtube.com/@foxroarchillmusic5834" target="_blank" rel="noopener noreferrer"><span>Enter Foxroar Chill Music</span><span aria-hidden="true">↗</span></a>
-        </footer>
+        <details class="listening-preview"><summary aria-label="Mapping Light Realms · 30-second preview"><span class="preview-artwork"><img src="https://i.ytimg.com/vi/DTfC3k2PbUo/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></span><span class="preview-copy"><strong>Mapping Light Realms</strong><span>30-second preview</span><small>A brief glimpse of FOXROAR Chill Music</small></span></summary>
+          <div class="chill-video-frame">
+            <iframe id="mapping-light-realms-video" data-mapping-video src="https://www.youtube-nocookie.com/embed/DTfC3k2PbUo?rel=0&amp;end=30" title="Foxroar Chill Music — Mapping Light Realms" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+        </details>
+        <ul class="listening-tracks" aria-label="Original FOXROAR music videos">
+          <li><a href="https://www.youtube.com/watch?v=DTfC3k2PbUo" target="_blank" rel="noopener noreferrer" aria-label="Watch Mapping Light Realms on YouTube" title="Mapping Light Realms"><img class="track-artwork" src="https://i.ytimg.com/vi/DTfC3k2PbUo/mqdefault.jpg" width="320" height="180" alt="Mapping Light Realms" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+          <li><a href="https://youtu.be/RD9Kaplifz4?is=pmafb7eESZrvCR__" target="_blank" rel="noopener noreferrer" aria-label="Watch Blessing Gaian Leylines on YouTube" title="Blessing Gaian Leylines"><img class="track-artwork" src="https://i.ytimg.com/vi/RD9Kaplifz4/mqdefault.jpg" width="320" height="180" alt="Blessing Gaian Leylines" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+          <li><a href="https://youtu.be/DT6JBwRRFgs?is=P4bx2se88XM67XCO" target="_blank" rel="noopener noreferrer" aria-label="Watch Artesia on YouTube" title="Artesia"><img class="track-artwork" src="https://i.ytimg.com/vi/DT6JBwRRFgs/mqdefault.jpg" width="320" height="180" alt="Artesia" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+          <li><a href="https://youtu.be/KSvSD4l5sNQ?is=WcXXJvjMsSLpc2lP" target="_blank" rel="noopener noreferrer" aria-label="Watch The Optimum Timeline Has Been Engaged on YouTube" title="The Optimum Timeline Has Been Engaged"><img class="track-artwork" src="https://i.ytimg.com/vi/KSvSD4l5sNQ/mqdefault.jpg" width="320" height="180" alt="The Optimum Timeline Has Been Engaged" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+          <li><a href="https://youtu.be/z6nA-XFkgKM?is=KjoTfQQJyN7H7y9C" target="_blank" rel="noopener noreferrer" aria-label="Watch Walking Insight on YouTube" title="Walking Insight"><img class="track-artwork" src="https://i.ytimg.com/vi/z6nA-XFkgKM/mqdefault.jpg" width="320" height="180" alt="Walking Insight" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+          <li><a href="https://youtu.be/-NNrxM4w54E?is=-MhcfBwD4anjNYHy" target="_blank" rel="noopener noreferrer" aria-label="Watch Atmospheria on YouTube" title="Atmospheria"><img class="track-artwork" src="https://i.ytimg.com/vi/-NNrxM4w54E/mqdefault.jpg" width="320" height="180" alt="Atmospheria" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="track-play" aria-hidden="true">▶</span></a></li>
+        </ul>
       </div>
     </section>
-    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-inner"><p class="eyebrow"><span></span> The studio list</p><h2 id="contact-title">The First Signal</h2><p>The studio list will open with The First Signal. Look for new drawing films, studio notes, object drops, commission openings, and original FOXROAR sound.</p></div></section>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="contact-inner"><h2 id="contact-title">Contact the studio</h2><p>Questions about artwork or a custom piece? Tell us what you have in mind.</p><a class="studio-email" id="studio-email-address" href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20studio%20inquiry">foxroarstudios@gmail.com</a><div class="studio-contact-actions"><a href="mailto:foxroarstudios@gmail.com?subject=FOXROAR%20custom%20commission%20inquiry">Email about a commission</a><button type="button" id="copy-studio-email" hidden>Copy email address</button></div><p class="studio-contact-feedback" id="studio-contact-feedback" role="status"></p></div></section>
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#top" aria-label="FOXROAR home"><img src="./assets/identity/foxroar-studios-wordmark-v1.webp" alt="" width="2172" height="724" loading="lazy"></a><p>Crystalline Ascension</p><p>© 2026 FOXROAR · Handmade in Florida</p></div></footer>
   <dialog class="bowl-photo-dialog" id="bowl-photo-viewer" aria-labelledby="bowl-photo-title">
@@ -224,6 +201,7 @@
   </dialog>
   <script src="./bowl-studies.js"></script>
   <script src="./listings.js?v=8"></script>
-  <script src="./script.js?v=20"></script>
+  <script src="./script-02328d47.js"></script>
+  <script src="./contact-actions-84e9d851.js"></script>
 </body>
 </html>

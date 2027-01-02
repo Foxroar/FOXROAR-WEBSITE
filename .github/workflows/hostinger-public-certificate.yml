@@ -1,0 +1,33 @@
+name: Hostinger public certificate discovery
+on:
+  push:
+    branches: ['diagnostic/hostinger-ftps-cert-20270102']
+    paths: ['.github/workflows/hostinger-public-certificate.yml']
+permissions: {}
+jobs:
+  inspect:
+    if: ${{ github.repository == 'Foxroar/FOXROAR-WEBSITE' && github.ref == 'refs/heads/diagnostic/hostinger-ftps-cert-20270102' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Inspect only publicly presented TLS certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The public apex A record and hosting dashboard identify this address.
+          # No credentials, login commands, data channel, or file operations.
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          set +e
+          timeout 25 openssl s_client -starttls ftp -connect 82.197.80.231:21 -showcerts -verify 5 </dev/null >"$tmp/transcript" 2>"$tmp/status"
+          rc=$?
+          set -e
+          awk '/-----BEGIN CERTIFICATE-----/{p=1} p{print} /-----END CERTIFICATE-----/{exit}' "$tmp/transcript" >"$tmp/leaf.pem"
+          if [[ ! -s "$tmp/leaf.pem" ]]; then
+            echo "No public certificate received (connection exit $rc). No authentication attempted."
+            exit 1
+          fi
+          openssl x509 -in "$tmp/leaf.pem" -noout -subject -issuer -dates -ext subjectAltName -fingerprint -sha256
+          grep -E '^Verify return code:' "$tmp/transcript" || true
+          echo "Discovery only. Certificate metadata is not authorization or proof of hostname identity. No authentication or website changes."
